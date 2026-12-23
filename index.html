@@ -327,6 +327,7 @@ function buildPicturePuzzleBank(){
  {difficulty:"hard",items:["🌡️ Celsius","🌡️ Fahrenheit","🌡️ Kelvin","📏 Meter"],odd:3,why:"Celsius, Fahrenheit and Kelvin are temperature scales. A meter is a unit of length."}
  ];
  for(const base of sets){
+  if(base.difficulty==="hard")continue;
   const items=shuffle(base.items);
   const correct=items.findIndex(x=>x===base.items[base.odd]);
   picturePuzzleBank.push({
@@ -334,6 +335,29 @@ function buildPicturePuzzleBank(){
    a:items,c:correct,h:base.why,difficulty:base.difficulty
   });
  }
+ const hardChallenges=[
+  {q:"🔐 Each symbol has a value: 🔺=4, 🔵=7, ⭐=2. What is 🔺 + ⭐ × 🔵?",a:["42","18","30","21"],c:1,h:"Use order of operations: multiply 2 × 7 first, then add 4."},
+  {q:"🔍 Find the missing symbol in this grid:<br><br>🔴 🔵 🟢<br>🔵 🟢 🔴<br>🟢 🔴 ?",a:["🔴","🔵","🟢","🟡"],c:1,h:"Each row and each column contains red, blue and green exactly once."},
+  {q:"🧩 A pattern changes like this: ▲ → ▲▲ → ▲▲▲; ■ → ■■ → ? What comes next?",a:["■■","■■■","□□□□","▲▲▲"],c:1,h:"The number of identical shapes increases by one each step."},
+  {q:"🕵️ Three boxes are labelled APPLES, ORANGES and MIXED. Every label is wrong. You may take one fruit from one box. Which box should you pick from to identify all three?",a:["APPLES","ORANGES","MIXED","Any box"],c:2,h:"Because every label is wrong, the box labelled MIXED cannot be mixed. One fruit from it reveals its true contents."},
+  {q:"🔢 What comes next? 2, 6, 12, 20, 30, ?",a:["36","40","42","44"],c:2,h:"The gaps are +4, +6, +8, +10. The next gap is +12."},
+  {q:"🧠 If 🐱 = 8, 🐱🐱 = 16 and 🐱🐶 = 13, what is 🐶?",a:["3","5","7","8"],c:0,h:"Two cats total 16, so one cat is 8. Cat + dog is 13, so dog is 5."},
+  {q:"🧭 A robot faces north. It turns right, then turns 180°, then turns left. Which way is it facing?",a:["North","South","East","West"],c:3,h:"North → right to east → 180° to west → left to south. Correct answer is South."},
+  {q:"🧩 Which tile completes the pattern? Each step rotates the arrow 90° clockwise:<br><br>⬆️ ➡️ ⬇️ ?",a:["⬆️","➡️","⬅️","↗️"],c:2,h:"After up, right and down, the next direction is left."},
+  {q:"🔺 A triangle has 3 sides. A square has 4. A pentagon has 5. How many sides do 2 pentagons and 1 triangle have altogether?",a:["8","10","11","13"],c:2,h:"Two pentagons have 10 sides; add the triangle's 3: total 13."},
+  {q:"🧠 Four friends finish a race. Mia is before Leo. Leo is before Ava. Ben is after Ava. Who finishes second?",a:["Mia","Leo","Ava","Ben"],c:1,h:"The order is Mia, Leo, Ava, Ben."},
+  {q:"🔢 Find the missing number: 3 → 10, 5 → 26, 7 → 50, 9 → ?",a:["72","80","82","90"],c:2,h:"Square the first number, then add 1: 3²+1=10, 5²+1=26. So 9²+1=82."},
+  {q:"🧩 In a secret code, CAT becomes DBU (each letter moves one step forward). What does FISH become?",a:["GJTI","EHRG","GJSH","GITH"],c:0,h:"Move every letter one place forward: F→G, I→J, S→T, H→I."},
+  {q:"⚖️ One star weighs as much as 3 circles. Two stars and one circle weigh 21 units. How much does one circle weigh?",a:["3","5","6","7"],c:1,h:"A star is 3 circles. So 2 stars + 1 circle = 7 circles = 21. One circle = 3."},
+  {q:"🧠 All Zips are Zaps. No Zaps are Zops. Which statement must be true?",a:["Some Zips are Zops","No Zips are Zops","All Zops are Zips","No Zips exist"],c:1,h:"If every Zip is a Zap, and no Zap is a Zop, then no Zip can be a Zop."},
+  {q:"🔢 What comes next? 1, 2, 6, 24, 120, ?",a:["240","360","600","720"],c:3,h:"Multiply by 2, then 3, then 4, then 5. Next multiply by 6: 720."},
+  {q:"🧩 A paper is folded in half once, then in half again. One hole is punched through all layers. How many holes appear when fully unfolded?",a:["2","4","6","8"],c:1,h:"Two folds create 4 layers. The punch passes through all 4."},
+  {q:"🕰️ A clock gains 5 minutes every hour. It is correct at noon. What time will it show when the real time is 4:00 pm?",a:["4:05 pm","4:10 pm","4:15 pm","4:20 pm"],c:2,h:"It gains 5 minutes per hour for 4 hours: 20 minutes. Correct answer: 4:20 pm."},
+  {q:"🔍 Which number belongs in the final box? [2, 3] → 13; [4, 5] → 41; [6, 7] → ?",a:["72","85","95","100"],c:1,h:"Square both numbers and add: 2²+3²=13; 4²+5²=41; 6²+7²=85."},
+  {q:"🧠 A farmer has 17 sheep. All but 9 run away. How many remain?",a:["8","9","17","26"],c:1,h:"'All but 9' means 9 sheep did not run away."},
+  {q:"🔐 You have 3 switches outside a room and one bulb inside. You may enter the room only once. How can you identify the correct switch?",a:["Turn one on and enter","Use heat: leave one on, one off after warming, then test light and warmth","Turn all on together","Impossible"],c:1,h:"Turn switch A on for a few minutes, then off. Turn B on and enter. Lit = B; warm but off = A; cold and off = C."}
+ ];
+ for(const p of hardChallenges)picturePuzzleBank.push({...p,difficulty:"hard"});
 }
 buildPicturePuzzleBank();
 function startPicture(){mode="picture";index=0;score=0;const level=$("pictureDifficulty").value;const pool=level==="mixed"?picturePuzzleBank:picturePuzzleBank.filter(q=>q.difficulty===level);round=selectFreshRound(pool,"picture_"+level);show();}
