@@ -28,40 +28,39 @@
 <script>
 const quizBank=[];
 function addBankQuestion(q,answer,hint,difficulty){
- const offsets=[-3,-2,-1,1,2,3,4].map(n=>answer+n);
- const choices=[answer,...offsets.slice(0,3)].sort(()=>Math.random()-.5);
+ const choices=shuffle([answer,answer+2,answer+5,answer+9]);
  quizBank.push({q,a:choices.map(String),c:choices.indexOf(answer),h:hint,difficulty});
 }
 for(let i=0;i<100;i++){
  const level=i<34?"easy":i<67?"medium":"hard";
  const base=level==="easy"?10:level==="medium"?100:500;
  const span=level==="easy"?20:level==="medium"?150:900;
- const x=base+(i*7)%span,y=base+(i*11+3)%span;
+ const x=base+i*3,y=base+(i*11+3)%span;
  addBankQuestion("What is "+x+" + "+y+"?",x+y,"Add the two numbers.",level);
 }
 for(let i=0;i<100;i++){
  const level=i<34?"easy":i<67?"medium":"hard";
  const base=level==="easy"?2:level==="medium"?8:20;
- const x=base+(i*3)%(level==="easy"?8:level==="medium"?22:80);
+ const x=base+i*4;
  const y=base+(i*5+1)%(level==="easy"?8:level==="medium"?22:80);
  addBankQuestion("What is "+(x+y)+" − "+y+"?",x,"Use subtraction to find the missing number.",level);
 }
 for(let i=0;i<100;i++){
  const level=i<34?"easy":i<67?"medium":"hard";
  const max=level==="easy"?10:level==="medium"?25:60;
- const x=2+(i*7)%max,y=2+(i*11+1)%max;
+ const x=2+i,y=2+(i*11+1)%max;
  addBankQuestion("What is "+x+" × "+y+"?",x*y,"Break multiplication into smaller steps.",level);
 }
 for(let i=0;i<100;i++){
  const level=i<34?"easy":i<67?"medium":"hard";
  const divisor=2+(i*3)%(level==="easy"?8:level==="medium"?15:30);
- const quotient=2+(i*7)%(level==="easy"?10:level==="medium"?30:80);
+ const quotient=2+i*2;
  addBankQuestion("What is "+(divisor*quotient)+" ÷ "+divisor+"?",quotient,"Think: which number multiplied by the divisor gives the dividend?",level);
 }
 for(let i=0;i<100;i++){
  const level=i<34?"easy":i<67?"medium":"hard";
  const step=level==="easy"?2+(i%5):level==="medium"?7+(i%13):17+(i%29);
- const first=level==="easy"?1+(i%10):level==="medium"?10+(i%40):50+(i%150);
+ const first=(level==="easy"?1:level==="medium"?10:50)+i*3;
  const answer=first+step*4;
  addBankQuestion("Find the next number: "+[0,1,2,3].map(n=>first+step*n).join(", ")+", __",answer,"The same amount is added each time.",level);
 }
