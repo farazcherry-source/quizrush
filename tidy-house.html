@@ -36,6 +36,7 @@ button{cursor:pointer;border:1px solid var(--line);background:var(--panel2);colo
 </main>
 <script>
 const $=id=>document.getElementById(id);
+const requestedLevel=new URLSearchParams(location.search).get("level");if(["easy","medium","hard"].includes(requestedLevel))$("level").value=requestedLevel;
 const roomData={
  bedroom:{name:"🛏️ Bedroom",zones:[["clothes","🧺","Clothes"],["toys","🧸","Toys"],["books","📚","Books"],["trash","🗑️","Rubbish"]],items:[["👕","clothes"],["🧦","clothes"],["👗","clothes"],["🧸","toys"],["🪀","toys"],["🚂","toys"],["📕","books"],["📗","books"],["📰","books"],["🍌","trash"],["🥤","trash"],["🧻","trash"]]},
  living:{name:"🛋️ Living room",zones:[["decor","🪴","Decor"],["toys","🧸","Toys"],["books","📚","Books"],["trash","🗑️","Rubbish"]],items:[["🪴","decor"],["🖼️","decor"],["🕯️","decor"],["🧸","toys"],["⚽","toys"],["🪀","toys"],["📕","books"],["📘","books"],["📰","books"],["🍿","trash"],["🥤","trash"],["🍬","trash"]]},
