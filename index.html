@@ -70,7 +70,7 @@ let mode="quiz",index=0,score=0,answered=false,round=[];
 const $=id=>document.getElementById(id);
 function localDateKey(d=new Date()){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");}
 function shiftDateKey(key,days){const d=new Date(key+"T12:00:00");d.setDate(d.getDate()+days);return localDateKey(d);}
-function stats(){ $('played').textContent=localStorage.qrPlayed||0;$('best').textContent=localStorage.qrBest||0;$('streak').textContent=localStorage.qrDailyStreak||0;$('year').textContent=new Date().getFullYear();const done=localStorage.qrDailyLast===localDateKey();$('dailyStatus').textContent=done?"✓ Today’s challenge completed":"YOUR DAILY CHALLENGE AWAITS";$('dailyTitle').textContent=done?"You’ve completed today’s challenge!":"Can you crack today’s brain boost?";$('dailyCopy').textContent=done?"Come back tomorrow to keep your streak growing.":"Complete one fresh challenge each day to build your streak.";}
+function stats(){ $('played').textContent=localStorage.qrPlayed||0;$('best').textContent=localStorage.qrBest||0;$('streak').textContent=localStorage.qrDailyStreak||0;$('year').textContent=new Date().getFullYear();const done=localStorage.qrDailyLast===localDateKey();$('dailyStatus').textContent=done?"✓ Today’s challenge completed":"YOUR DAILY CHALLENGE AWAITS";$('dailyTitle').textContent=done?"You’ve completed today’s challenge!":"Can you crack today’s brain boost?";$('dailyCopy').textContent=done?"Come back tomorrow to keep your streak growing.":"A rotating challenge from the full game library every day.";}
 const dailyChallenges=[
 {q:"Which shape has exactly one pair of parallel sides?",a:["Square","Trapezoid","Triangle","Circle"],c:1,h:"A trapezoid has one pair of parallel sides."},
 {q:"What is 15% of 200?",a:["15","20","30","45"],c:2,h:"10% is 20 and 5% is 10."},
@@ -80,7 +80,7 @@ const dailyChallenges=[
 {q:"Which is the largest fraction?",a:["1/2","2/3","3/5","5/8"],c:1,h:"2/3 is about 0.667."},
 {q:"A clock shows 3:15. What is the smaller angle between its hands?",a:["0°","7.5°","15°","30°"],c:1,h:"The minute hand is at 90°, hour hand at 97.5°."}
 ];
-function startDaily(){const d=new Date();const day=Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/86400000);const item=dailyChallenges[((day%dailyChallenges.length)+dailyChallenges.length)%dailyChallenges.length];mode="daily";index=0;score=0;round=[item];show();}
+function startDaily(){const d=new Date();const day=Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/86400000);const dailyBank=[...dailyChallenges,...quizBank,...numberSprintBank,...picturePuzzleBank];const item=dailyBank[((day%dailyBank.length)+dailyBank.length)%dailyBank.length];mode="daily";index=0;score=0;round=[item];show();}
 function startQuiz(){mode="quiz";index=0;score=0;const level=$("difficulty").value;const pool=level==="mixed"?quizBank:quizBank.filter(q=>q.difficulty===level);round=shuffle(pool).slice(0,10);show();}
 const numberSprintBank=[];
 function buildNumberSprintBank(){
