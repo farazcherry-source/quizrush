@@ -261,107 +261,55 @@ buildNumberSprintBank();
 function startNumber(){mode="number";index=0;score=0;const level=$("numberDifficulty").value;const pool=level==="mixed"?numberSprintBank:numberSprintBank.filter(q=>q.difficulty===level);round=selectFreshRound(pool,"number_"+level);show();}
 const picturePuzzleBank=[];
 function buildPicturePuzzleBank(){
- const sets=[
- // EASY: direct visual categories
- {difficulty:"easy",items:["🍎 Apple","🍌 Banana","🍇 Grapes","🥕 Carrot"],odd:3,why:"The first three are fruits. A carrot is a vegetable."},
- {difficulty:"easy",items:["🐶 Dog","🐱 Cat","🐰 Rabbit","🚲 Bicycle"],odd:3,why:"The first three are animals. A bicycle is a vehicle."},
- {difficulty:"easy",items:["🚗 Car","🚌 Bus","🚆 Train","🍉 Watermelon"],odd:3,why:"The first three are ways to travel. A watermelon is food."},
- {difficulty:"easy",items:["🔺 Triangle","🟦 Square","⚪ Circle","🌳 Tree"],odd:3,why:"The first three are geometric shapes. A tree is a living thing."},
- {difficulty:"easy",items:["☀️ Sun","🌧️ Rain","❄️ Snow","🎸 Guitar"],odd:3,why:"The first three are weather or sky-related. A guitar is an instrument."},
- {difficulty:"easy",items:["⚽ Soccer ball","🏀 Basketball","🎾 Tennis ball","📚 Book"],odd:3,why:"The first three are used in sports. A book is for reading."},
- {difficulty:"easy",items:["🍞 Bread","🧀 Cheese","🥚 Egg","🧦 Sock"],odd:3,why:"The first three are foods. A sock is clothing."},
- {difficulty:"easy",items:["🌍 Earth","🪐 Saturn","🌙 Moon","🏠 House"],odd:3,why:"The first three are objects in space. A house is on Earth."},
- {difficulty:"easy",items:["🎹 Piano","🥁 Drum","🎻 Violin","🍕 Pizza"],odd:3,why:"The first three are musical instruments. Pizza is food."},
- {difficulty:"easy",items:["✈️ Airplane","🚁 Helicopter","🚀 Rocket","🛏️ Bed"],odd:3,why:"The first three fly. A bed does not."},
- {difficulty:"easy",items:["🐟 Fish","🐬 Dolphin","🦈 Shark","🦅 Eagle"],odd:3,why:"The first three live in water. An eagle is a bird."},
- {difficulty:"easy",items:["🥛 Milk","🧃 Juice","💧 Water","🪨 Rock"],odd:3,why:"The first three are drinks. A rock is not drinkable."},
- {difficulty:"easy",items:["🌷 Tulip","🌹 Rose","🌻 Sunflower","🍄 Mushroom"],odd:3,why:"The first three are flowers. A mushroom is a fungus."},
- {difficulty:"easy",items:["🧤 Glove","🧢 Cap","🧦 Sock","🍴 Fork"],odd:3,why:"The first three are worn on the body. A fork is a utensil."},
- {difficulty:"easy",items:["🔑 Key","🔒 Lock","🚪 Door","🍦 Ice cream"],odd:3,why:"The first three are related to opening or securing an entrance. Ice cream is food."},
- {difficulty:"easy",items:["🐄 Cow","🐑 Sheep","🐐 Goat","🦁 Lion"],odd:3,why:"The first three are commonly raised as farm livestock. A lion is a wild predator."},
- {difficulty:"easy",items:["🟥 Red","🟦 Blue","🟨 Yellow","🍋 Lemon"],odd:3,why:"The first three are color symbols. A lemon is an object."},
- {difficulty:"easy",items:["🪥 Toothbrush","🧼 Soap","🧴 Shampoo","📱 Phone"],odd:3,why:"The first three are used for personal cleaning. A phone is not."},
- {difficulty:"easy",items:["🏏 Cricket bat","⚾ Baseball bat","🎾 Tennis racket","🥄 Spoon"],odd:3,why:"The first three are sports equipment used to hit a ball. A spoon is not."},
- {difficulty:"easy",items:["🌲 Pine tree","🌴 Palm tree","🌳 Oak tree","🐍 Snake"],odd:3,why:"The first three are trees. A snake is an animal."},
- // MEDIUM: more specific relationships
- {difficulty:"medium",items:["🕰️ Clock","⏱️ Stopwatch","⌛ Hourglass","🌡️ Thermometer"],odd:3,why:"The first three measure or represent time. A thermometer measures temperature."},
- {difficulty:"medium",items:["🧭 Compass","📏 Ruler","⚖️ Scale","🔭 Telescope"],odd:3,why:"The first three can give a measurable direction, length or weight. A telescope magnifies distant objects."},
- {difficulty:"medium",items:["🦇 Bat","🐋 Whale","🐬 Dolphin","🐟 Salmon"],odd:0,why:"The whale, dolphin and salmon are aquatic animals. A bat is a flying mammal."},
- {difficulty:"medium",items:["🌵 Cactus","🌴 Palm","🌲 Pine","🍄 Mushroom"],odd:3,why:"The first three are plants. A mushroom belongs to the fungi kingdom."},
- {difficulty:"medium",items:["🥁 Drum","🎸 Guitar","🎺 Trumpet","🎤 Microphone"],odd:3,why:"The first three produce musical notes. A microphone captures sound."},
- {difficulty:"medium",items:["🧊 Ice","💨 Steam","💧 Liquid water","🔥 Flame"],odd:3,why:"The first three are states or forms of water. A flame is not water."},
- {difficulty:"medium",items:["🦋 Butterfly","🐝 Bee","🐜 Ant","🕷️ Spider"],odd:3,why:"The first three are insects with six legs. A spider is an arachnid with eight legs."},
- {difficulty:"medium",items:["🗽 Statue of Liberty","🗼 Eiffel Tower","🏛️ Parthenon","🌋 Volcano"],odd:3,why:"The first three are human-made landmarks. A volcano is a natural landform."},
- {difficulty:"medium",items:["🥶 Freezing","🫠 Melting","💨 Evaporation","🌱 Germination"],odd:3,why:"The first three describe changes of state. Germination is a plant beginning to grow."},
- {difficulty:"medium",items:["🦴 Skeleton","🫀 Heart","🫁 Lungs","🧠 Brain"],odd:0,why:"The heart, lungs and brain are organs. A skeleton is the body's supporting framework."},
- {difficulty:"medium",items:["📕 Novel","📰 Newspaper","📓 Diary","🎬 Movie"],odd:3,why:"The first three are read as written texts. A movie is primarily watched."},
- {difficulty:"medium",items:["🌑 New moon","🌒 Crescent moon","🌕 Full moon","☀️ Solar eclipse"],odd:3,why:"The first three are phases of the Moon. A solar eclipse is an astronomical event."},
- {difficulty:"medium",items:["🧂 Salt","🍬 Sugar","🍋 Citric acid","🫒 Olive oil"],odd:3,why:"The first three are commonly encountered as crystalline or powdered kitchen ingredients. Olive oil is a liquid fat."},
- {difficulty:"medium",items:["🛶 Canoe","⛵ Sailboat","🚣 Rowboat","🚜 Tractor"],odd:3,why:"The first three are watercraft. A tractor is a land vehicle."},
- {difficulty:"medium",items:["🦘 Kangaroo","🐨 Koala","🦔 Echidna","🐅 Tiger"],odd:3,why:"The first three are native Australian mammals. A tiger is not."},
- {difficulty:"medium",items:["♟️ Chess","🎲 Backgammon","🀄 Mahjong","🏊 Swimming"],odd:3,why:"The first three are strategy or board games. Swimming is a physical sport."},
- {difficulty:"medium",items:["🌐 Website","📧 Email","💬 Chat message","📦 Cardboard box"],odd:3,why:"The first three are ways to communicate digitally. A cardboard box is physical packaging."},
- {difficulty:"medium",items:["🧪 Beaker","⚗️ Flask","🧫 Petri dish","🔨 Hammer"],odd:3,why:"The first three are laboratory containers. A hammer is a tool."},
- {difficulty:"medium",items:["🦉 Owl","🦅 Eagle","🦜 Parrot","🦇 Bat"],odd:3,why:"The first three are birds with feathers and beaks. A bat is a mammal."},
- {difficulty:"medium",items:["🧵 Thread","🪡 Needle","🧶 Yarn","🪚 Saw"],odd:3,why:"The first three are used in sewing or knitting. A saw is used for cutting."},
- // HARD: subtler classification and reasoning
- {difficulty:"hard",items:["🦭 Seal","🦦 Otter","🐻 Polar bear","🐧 Penguin"],odd:3,why:"The seal, otter and polar bear are mammals. A penguin is a bird."},
- {difficulty:"hard",items:["🐙 Octopus","🦑 Squid","🐚 Clam","🦀 Crab"],odd:3,why:"Octopus, squid and clam are molluscs. A crab is a crustacean."},
- {difficulty:"hard",items:["🪐 Jupiter","🪐 Saturn","🔴 Mars","🌙 Moon"],odd:3,why:"Jupiter, Saturn and Mars are planets orbiting the Sun. The Moon orbits Earth."},
- {difficulty:"hard",items:["🦎 Lizard","🐍 Snake","🐢 Turtle","🐸 Frog"],odd:3,why:"The lizard, snake and turtle are reptiles. A frog is an amphibian."},
- {difficulty:"hard",items:["🧊 Ice cube","❄️ Snowflake","🌨️ Hailstone","💎 Diamond"],odd:3,why:"Ice, snow and hail are frozen water. Diamond is a mineral."},
- {difficulty:"hard",items:["🧲 Magnet","🧭 Compass","🗜️ Paperclip","🪞 Mirror"],odd:3,why:"A magnet, compass and paperclip are linked by magnetism: the compass needle and steel paperclip respond to a magnet. A mirror reflects light."},
- {difficulty:"hard",items:["🦩 Flamingo","🦢 Swan","🦆 Duck","🦚 Peacock"],odd:3,why:"Flamingos, swans and ducks are strongly associated with aquatic habitats. Peacocks are primarily terrestrial."},
- {difficulty:"hard",items:["📐 Triangle","🧊 Cube","⚽ Sphere","🥫 Cylinder"],odd:0,why:"A cube, sphere and cylinder are three-dimensional solids. A triangle is a two-dimensional shape."},
- {difficulty:"hard",items:["🌋 Volcano","🌊 Tsunami","🌪️ Tornado","🌈 Rainbow"],odd:3,why:"A volcano, tsunami and tornado can be destructive natural hazards. A rainbow is an optical phenomenon."},
- {difficulty:"hard",items:["🦴 Femur","🦴 Humerus","🦴 Tibia","🫀 Aorta"],odd:3,why:"The femur, humerus and tibia are bones. The aorta is a blood vessel."},
- {difficulty:"hard",items:["🪸 Coral","🧽 Sponge","🪼 Jellyfish","🐚 Clam"],odd:3,why:"Coral, sponge and jellyfish are not molluscs. A clam is a mollusc with a shell."},
- {difficulty:"hard",items:["🧬 DNA","🧬 RNA","🧫 Chromosome","🩸 Hemoglobin"],odd:3,why:"DNA, RNA and chromosomes carry or organize genetic information. Hemoglobin transports oxygen."},
- {difficulty:"hard",items:["🌙 Lunar eclipse","☀️ Solar eclipse","🌠 Meteor shower","🌊 High tide"],odd:3,why:"A lunar eclipse, solar eclipse and meteor shower are visible astronomical events. High tide is an ocean-level cycle."},
- {difficulty:"hard",items:["🦈 Shark","🐬 Dolphin","🐊 Crocodile","🐟 Tuna"],odd:2,why:"Sharks, dolphins and tuna are fully aquatic animals. Crocodiles are semi-aquatic reptiles."},
- {difficulty:"hard",items:["🧪 Oxygen","💨 Nitrogen","🎈 Helium","🧂 Sodium"],odd:3,why:"Oxygen, nitrogen and helium are gases at room temperature. Sodium is a solid metal."},
- {difficulty:"hard",items:["🏰 Castle","🏟️ Stadium","🏛️ Museum","🌉 Canyon"],odd:3,why:"A castle, stadium and museum are human-built structures. A canyon is a natural landform."},
- {difficulty:"hard",items:["🦋 Butterfly","🐛 Caterpillar","🪰 Fly","🕷️ Spider"],odd:3,why:"Butterflies, caterpillars and flies are insects. A spider is an arachnid."},
- {difficulty:"hard",items:["🧭 North","🧭 South","🧭 East","⏫ Up"],odd:3,why:"North, south and east are compass directions. Up is a vertical orientation, not a compass point."},
- {difficulty:"hard",items:["🥇 Gold","🥈 Silver","🥉 Bronze","💎 Quartz"],odd:3,why:"Gold, silver and bronze are metals used for medals. Quartz is a mineral, not a metal."},
- {difficulty:"hard",items:["🌡️ Celsius","🌡️ Fahrenheit","🌡️ Kelvin","📏 Meter"],odd:3,why:"Celsius, Fahrenheit and Kelvin are temperature scales. A meter is a unit of length."}
+ const drawings={
+  apple:'<path d="M50 25 C22 17 18 48 31 66 C42 82 49 69 53 69 C69 78 85 49 70 31 C62 22 55 25 50 29Z" fill="#ef5350"/><path d="M50 28 Q46 13 57 8" fill="none" stroke="#356b3d" stroke-width="6"/><path d="M54 16 Q72 4 78 17 Q67 29 54 16Z" fill="#61a85c"/>',
+  pear:'<path d="M49 16 C40 29 42 33 31 46 C13 68 33 80 51 77 C75 80 88 61 69 43 C58 33 60 27 56 16Z" fill="#9acb55"/><path d="M52 20 Q48 9 58 6" stroke="#356b3d" stroke-width="5" fill="none"/>',
+  fish:'<path d="M18 42 Q48 8 75 42 Q48 76 18 42Z" fill="#4bb9d5"/><path d="M74 42 L94 25 L94 59Z" fill="#287da5"/><circle cx="35" cy="36" r="4" fill="#172b45"/><path d="M48 23 Q60 42 48 61" fill="none" stroke="#fff" stroke-width="3"/>',
+  house:'<path d="M12 42 L50 10 L88 42" fill="#d66b45" stroke="#703b30" stroke-width="5"/><rect x="22" y="41" width="56" height="36" rx="3" fill="#f2c66d" stroke="#703b30" stroke-width="4"/><rect x="43" y="54" width="15" height="23" fill="#7b5744"/><rect x="28" y="49" width="10" height="10" fill="#8bd1e3"/>',
+  tree:'<path d="M50 7 L20 47 H37 L16 65 H42 L42 79 H59 V65 H84 L63 47 H80Z" fill="#58a45b" stroke="#356b3d" stroke-width="3"/><rect x="44" y="65" width="12" height="15" fill="#94613c"/>',
+  boat:'<path d="M13 55 H88 L72 76 H31Z" fill="#d56b48" stroke="#633d36" stroke-width="4"/><path d="M49 12 V53 H78Z" fill="#f5e6b7" stroke="#526a87" stroke-width="3"/><path d="M44 19 L20 51 H44Z" fill="#7ab7d7"/>',
+  key:'<circle cx="31" cy="34" r="17" fill="none" stroke="#d5a33b" stroke-width="9"/><path d="M45 46 L82 75 M65 61 L75 51 M73 69 L83 59" stroke="#d5a33b" stroke-width="9" stroke-linecap="round"/>',
+  cup:'<path d="M24 22 H70 L65 73 H30Z" fill="#e8a35c" stroke="#704b39" stroke-width="4"/><path d="M70 31 H81 Q94 34 83 52 H67" fill="none" stroke="#704b39" stroke-width="6"/><path d="M35 15 Q29 6 38 3 M52 15 Q46 6 55 3" stroke="#9ba9b8" stroke-width="4" fill="none"/>',
+  bird:'<ellipse cx="48" cy="48" rx="28" ry="20" fill="#76b6df"/><circle cx="67" cy="31" r="15" fill="#76b6df"/><path d="M80 31 L96 37 L80 42Z" fill="#e6a34c"/><path d="M30 48 Q47 27 63 48 Q48 66 30 48Z" fill="#f2d078"/><circle cx="71" cy="27" r="3" fill="#172b45"/><path d="M42 66 L39 78 M57 66 L60 78" stroke="#9b693e" stroke-width="4"/>',
+  flower:'<g fill="#e96e91"><ellipse cx="50" cy="21" rx="12" ry="18"/><ellipse cx="50" cy="59" rx="12" ry="18"/><ellipse cx="31" cy="40" rx="18" ry="12"/><ellipse cx="69" cy="40" rx="18" ry="12"/></g><circle cx="50" cy="40" r="12" fill="#f5c84b"/><path d="M50 53 V82 M50 68 Q31 58 27 73 Q42 80 50 68Z" fill="#5ca65e"/>',
+  car:'<path d="M13 51 L22 31 H69 L85 51 V69 H13Z" fill="#e56d4d" stroke="#753d36" stroke-width="4"/><path d="M30 34 L38 20 H63 L74 34Z" fill="#8ed0e4"/><circle cx="30" cy="69" r="9" fill="#35465b"/><circle cx="70" cy="69" r="9" fill="#35465b"/>',
+  butterfly:'<path d="M48 42 Q12 1 12 36 Q13 64 48 49 Q83 64 88 36 Q88 1 52 42Z" fill="#8e79cb" stroke="#554b92" stroke-width="4"/><path d="M50 25 V66" stroke="#35465b" stroke-width="6" stroke-linecap="round"/><path d="M48 27 Q34 6 29 15 M52 27 Q67 6 72 15" fill="none" stroke="#35465b" stroke-width="3"/>',
+  mushroom:'<path d="M12 43 Q15 8 50 9 Q85 8 88 43Z" fill="#e86d62" stroke="#80443c" stroke-width="4"/><path d="M38 42 H62 L68 78 H32Z" fill="#f0d9a8" stroke="#967d59" stroke-width="4"/><circle cx="34" cy="28" r="5" fill="#fff1d7"/><circle cx="62" cy="21" r="6" fill="#fff1d7"/>',
+  clock:'<circle cx="50" cy="44" r="34" fill="#f4d77a" stroke="#71583e" stroke-width="5"/><path d="M50 44 L50 20 M50 44 L69 53" stroke="#34475c" stroke-width="5" stroke-linecap="round"/><circle cx="50" cy="44" r="4" fill="#34475c"/>',
+  rocket:'<path d="M50 6 Q82 23 65 61 L50 77 L35 61 Q18 23 50 6Z" fill="#d8e4ed" stroke="#586d85" stroke-width="4"/><circle cx="50" cy="38" r="9" fill="#68b8d4"/><path d="M34 52 L16 68 L36 66 M66 52 L84 68 L64 66" fill="#e78a4f" stroke="#586d85" stroke-width="3"/><path d="M44 76 L50 91 L56 76" fill="#ef9b43"/>',
+  turtle:'<ellipse cx="48" cy="49" rx="29" ry="22" fill="#66a96b" stroke="#376747" stroke-width="4"/><circle cx="80" cy="44" r="11" fill="#8acb7c"/><path d="M30 34 L39 22 L49 34 L60 22 L70 36 M30 61 L20 74 M62 64 L70 77" stroke="#376747" stroke-width="5" fill="none"/><circle cx="84" cy="41" r="2.5" fill="#172b45"/>',
+  lamp:'<path d="M27 38 L39 12 H69 L81 38Z" fill="#e9b85c" stroke="#765c3b" stroke-width="4"/><path d="M54 38 V72 M35 77 H73" stroke="#765c3b" stroke-width="6" stroke-linecap="round"/><path d="M54 42 L45 61 H63Z" fill="#f6d978"/>',
+  cactus:'<path d="M39 78 V28 Q39 13 51 13 Q63 13 63 28 V78Z" fill="#55a86b" stroke="#34764b" stroke-width="4"/><path d="M39 49 H28 Q19 49 19 39 V31 M63 59 H76 Q84 59 84 49 V41" fill="none" stroke="#34764b" stroke-width="9" stroke-linecap="round"/><path d="M49 26 L45 33 M57 43 L61 50 M48 58 L44 65" stroke="#e4f0c7" stroke-width="3"/>'
+ };
+ const art=(kind,variant=0)=>'<svg viewBox="0 0 100 90" role="img" aria-label="illustrated '+kind+'" style="width:100%;height:76px;display:block"><rect x="2" y="2" width="96" height="86" rx="13" fill="'+(["#fff3d9","#e7f4ff","#f2ecff","#eaf6e9"][variant%4])+'"/>'+ (drawings[kind]||drawings.apple)+'</svg>';
+ const card=(kind,i)=>'<div class="picture-answer">'+art(kind,i)+'<small>'+(i+1)+'</small></div>';
+ const question=(title,items)=>'<div style="font-weight:800;margin:8px 0 12px">'+title+'</div><div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;align-items:center">'+items.map((k,i)=>card(k,i)).join("")+'</div>';
+ const easySets=[
+  [["apple","pear","fish","house"],2],[["tree","flower","cactus","car"],3],[["boat","car","rocket","mushroom"],3],[["bird","butterfly","fish","key"],3],
+  [["cup","lamp","clock","turtle"],3],[["mushroom","tree","flower","rocket"],3],[["apple","pear","mushroom","butterfly"],3],[["house","boat","car","flower"],3],
+  [["fish","turtle","bird","pear"],3],[["key","clock","lamp","apple"],3],[["cactus","tree","flower","cup"],3],[["rocket","boat","bird","car"],2],
+  [["butterfly","bird","turtle","lamp"],3],[["pear","apple","fish","mushroom"],2],[["clock","lamp","key","tree"],3],[["car","boat","rocket","cup"],3],
+  [["flower","butterfly","tree","key"],3],[["turtle","fish","bird","house"],3],[["mushroom","cactus","tree","clock"],3],[["cup","lamp","clock","butterfly"],3]
  ];
- for(const base of sets){
-  if(base.difficulty==="hard")continue;
-  const items=shuffle(base.items);
-  const correct=items.findIndex(x=>x===base.items[base.odd]);
-  picturePuzzleBank.push({
-   q:"🧠 Spot the odd one out:<br><br><span style='font-size:30px;line-height:2'>"+items.map(x=>x.split(" ")[0]).join("　")+"</span><br><br>Which picture breaks the hidden rule?",
-   a:items,c:correct,h:base.why,difficulty:base.difficulty
-  });
- }
- const hardChallenges=[
-  {q:"<div style='font-size:38px;line-height:1.8'>🔺　🔵　🟩<br>🔵　🟩　🔺<br>🟩　🔺　?</div><p>Choose the missing picture.</p>",a:["🔺","🔵","🟩","🟡"],c:1,h:"Each row and column has one triangle, one circle and one square."},
-  {q:"<div style='font-size:42px'>⬆️　➡️　⬇️　?</div><p>Continue the rotation.</p>",a:["⬅️","⬆️","↗️","⬇️"],c:0,h:"The arrow turns 90 degrees clockwise each time."},
-  {q:"<div style='font-size:38px;line-height:1.8'>🐞　🦋　🐞<br>🦋　🐞　🦋<br>🐞　🦋　?</div><p>Which picture completes the grid?</p>",a:["🐞","🦋","🐝","🪲"],c:0,h:"The pictures alternate like a checkerboard."},
-  {q:"<div style='font-size:42px'>🌑　🌒　🌓　🌔　?</div><p>Which moon comes next?</p>",a:["🌑","🌕","🌘","🌗"],c:1,h:"The illuminated part grows until the full moon."},
-  {q:"<div style='font-size:38px'>🔴🔵　🔵🔴<br>🟡🟢　🟢🟡<br>🟣🟠　?</div><p>Choose the reversed pair.</p>",a:["🟣🟠","🟠🟣","🟣🟣","🟠🟠"],c:1,h:"The second pair in each row reverses the first."},
-  {q:"<div style='font-size:42px'>🔺　🔻　🔺　🔻　?</div><p>Which triangle comes next?</p>",a:["🔺","🔻","🟦","🔶"],c:0,h:"The triangle flips up, down, up, down."},
-  {q:"<div style='font-size:42px'>🌞　🌜　🌞<br>🌜　🌞　🌜<br>🌞　🌜　?</div><p>Complete the alternating grid.</p>",a:["🌞","🌜","⭐","🌍"],c:0,h:"Sun and moon alternate across the grid."},
-  {q:"<div style='font-size:42px'>⬛⬜⬜　⬜⬛⬜　⬜⬜⬛　?</div><p>Where does the dark square move?</p>",a:["⬛⬜⬜","⬜⬛⬜","⬜⬜⬛","⬛⬛⬜"],c:0,h:"The dark square moves left, middle, right, then back to left."},
-  {q:"<div style='font-size:42px'>◀️　🔼　▶️　🔽　?</div><p>Choose the next direction.</p>",a:["◀️","🔼","▶️","🔽"],c:0,h:"The direction rotates 90 degrees clockwise."},
-  {q:"<div style='font-size:42px'>🔶　🔷　🔶<br>🔷　🔶　🔷<br>🔶　🔷　?</div><p>Which diamond completes the grid?</p>",a:["🔶","🔷","🟣","🟩"],c:0,h:"The two diamond colours alternate like a checkerboard."},
-  {q:"<div style='font-size:42px'>⭐　⭐⭐⭐　⭐⭐⭐⭐⭐　?</div><p>Choose the next group.</p>",a:["⭐⭐⭐⭐⭐⭐","⭐⭐⭐⭐⭐⭐⭐","⭐⭐⭐⭐⭐⭐⭐⭐","⭐⭐⭐⭐⭐⭐⭐⭐⭐"],c:1,h:"The groups contain 1, 3, 5, then 7 stars."},
-  {q:"<div style='font-size:42px'>🔵🔵🔴　🔵🔴🔵　🔴🔵🔵　?</div><p>Choose the next arrangement.</p>",a:["🔵🔵🔴","🔴🔴🔵","🔵🔴🔴","🔴🔵🔴"],c:0,h:"The red circle moves left, then wraps back to the first position."},
-  {q:"<div style='font-size:42px'>🟥　🟧　🟨　🟩　?</div><p>Which colour tile follows?</p>",a:["🟦","🟥","🟪","⬛"],c:0,h:"The colour sequence follows the rainbow."},
-  {q:"<div style='font-size:42px'>🐙　🐙🐙　🐙🐙🐙<br>🦀　🦀🦀　?</div><p>Complete the second row.</p>",a:["🦀","🦀🦀","🦀🦀🦀","🐙🐙🐙"],c:2,h:"The number of matching creatures increases by one."},
-  {q:"<div style='font-size:42px'>🌱　🌿　🌳　?</div><p>Which picture completes the growth sequence?</p>",a:["🌳","🌲","🍂","🌰"],c:1,h:"The plant grows from sprout to leafy plant to mature tree."},
-  {q:"<div style='font-size:42px'>🔺🔵　🔵🟩　🟩⭐　?</div><p>Which pair continues the chain?</p>",a:["⭐🔺","🔺⭐","🔵⭐","🟩🔺"],c:0,h:"The second shape of each pair becomes the first shape of the next."},
-  {q:"<div style='font-size:42px'>🟢🟢🔴　🟢🔴🔴　🔴🔴🔴　?</div><p>Choose the next picture.</p>",a:["🟢🟢🟢","🟢🔴🔴","🔴🔴🔴🔴","🔴🟢🔴"],c:2,h:"One green circle changes to red at each step; the group then grows."},
-  {q:"<div style='font-size:42px'>🔺🔺　🔺🔵　🔵🔵　🔵🟩　?</div><p>What pair comes next?</p>",a:["🟩🟩","🔺🟩","🔵🔺","🟩🔺"],c:0,h:"The pair changes one shape at a time until both match the new shape."},
-  {q:"<div style='font-size:42px'>🟠　🟠🟠　🟠🟠🟠<br>🟣　🟣🟣　?</div><p>Complete the lower row.</p>",a:["🟣","🟣🟣","🟣🟣🟣","🟠🟠🟠"],c:2,h:"The number of circles increases from one to two to three."},
-  {q:"<div style='font-size:42px'>⬆️⬆️　➡️➡️　⬇️⬇️　?</div><p>Which pair completes the sequence?</p>",a:["⬅️⬅️","⬆️⬆️","➡️➡️","⬇️⬇️"],c:0,h:"Each pair turns 90 degrees clockwise."}
+ easySets.forEach((s,i)=>{const items=s[0];picturePuzzleBank.push({q:question("Look closely at the four pictures. Which one does not belong?",items),a:items.map((k,j)=>card(k,j)),c:s[1],h:"Compare what each picture represents. One belongs to a different group.",difficulty:"easy"});});
+ const mediumSeq=[
+  ["apple","pear","apple","pear"],["tree","tree","flower","flower"],["fish","bird","fish","bird"],["boat","car","boat","car"],["cup","lamp","cup","lamp"],
+  ["butterfly","flower","butterfly","flower"],["rocket","rocket","car","car"],["mushroom","tree","flower","cactus"],["clock","key","clock","key"],["turtle","fish","turtle","fish"],
+  ["bird","bird","butterfly","butterfly"],["car","boat","rocket","car"],["lamp","cup","clock","lamp"],["pear","apple","mushroom","pear"],["cactus","flower","tree","cactus"],
+  ["key","clock","lamp","key"],["fish","turtle","boat","fish"],["house","tree","house","tree"],["rocket","bird","rocket","bird"],["mushroom","butterfly","flower","mushroom"]
  ];
- for(const p of hardChallenges)picturePuzzleBank.push({...p,difficulty:"hard"});
+ mediumSeq.forEach((s,i)=>{const correct=s[3];const opts=[correct,...["apple","fish","house","tree","key","cup","rocket","turtle"].filter(k=>k!==correct).slice(i%3,i%3+3)];const q='<div style="font-weight:800;margin:8px 0 12px">Study the picture sequence. What comes next?</div><div style="display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap">'+s.slice(0,3).map((k,j)=>'<div style="width:22%;max-width:105px">'+art(k,j)+'</div>').join("")+'<div style="font-size:30px;font-weight:900">?</div></div>';picturePuzzleBank.push({q,a:opts.map((k,j)=>card(k,j)),c:0,h:"Look for the repeating picture rule and follow it one more step.",difficulty:"medium"});});
+ const hardSets=[
+  ["apple","fish","tree"],["bird","house","boat"],["key","cup","flower"],["rocket","turtle","mushroom"],["clock","car","butterfly"],
+  ["pear","lamp","cactus"],["boat","tree","clock"],["flower","fish","key"],["mushroom","bird","car"],["turtle","rocket","cup"],
+  ["cactus","apple","house"],["butterfly","pear","lamp"],["car","mushroom","fish"],["tree","turtle","key"],["cup","clock","bird"],
+  ["house","flower","rocket"],["lamp","boat","pear"],["fish","cactus","butterfly"],["key","car","mushroom"],["bird","tree","turtle"]
+ ];
+ hardSets.forEach((set,i)=>{const [A,B,C]=set;const grid=[A,B,C,B,C,A,C,A,null];const opts=[C,A,B,["apple","fish","tree","bird","house","boat","key","cup"][i%8]].filter((v,j,a)=>a.indexOf(v)===j);while(opts.length<4)opts.push(["rocket","turtle","lamp","pear"][opts.length-1]);const answer=opts.indexOf(B);const cells=grid.map((k,j)=>'<div style="min-width:0;border:1px solid #64748b55;border-radius:10px;background:#ffffff0b;padding:2px">'+(k?art(k,j):'<div style="height:76px;display:grid;place-items:center;font-size:30px;font-weight:900;color:#f7c85b">?</div>')+'</div>').join("");const q='<div style="font-weight:800;margin:8px 0 10px">Hard visual matrix: find the picture that completes both the row and column pattern.</div><div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;max-width:390px;margin:auto">'+cells+'</div>';picturePuzzleBank.push({q,a:opts.map((k,j)=>card(k,j)),c:answer,h:"Each row and each column follows the same three-picture cycle. Check both directions before choosing.",difficulty:"hard"});});
 }
 buildPicturePuzzleBank();
 function startPicture(){mode="picture";index=0;score=0;const level=$("pictureDifficulty").value;const pool=level==="mixed"?picturePuzzleBank:picturePuzzleBank.filter(q=>q.difficulty===level);round=selectFreshRound(pool,"picture_"+level);show();}
-function show(){answered=false;$('playArea').classList.remove('hidden');$('gameType').textContent=mode==="quiz"?"QUICK QUIZ":mode==="gk"?"GENERAL KNOWLEDGE":mode==="number"?"NUMBER SPRINT":mode==="daily"?"DAILY CHALLENGE":"PICTURE PUZZLE";$('question').innerHTML=round[index].q;$('hint').textContent="Challenge "+(index+1)+" of "+round.length+" · Choose your answer";$('feedback').textContent="";$('next').classList.add('hidden');$('options').innerHTML="";round[index].a.forEach((a,i)=>{const b=document.createElement('button');b.className='option';b.textContent=a;b.onclick=()=>answer(i,b);$('options').appendChild(b)});$('playArea').scrollIntoView({behavior:'smooth',block:'center'});}
+function show(){answered=false;$('playArea').classList.remove('hidden');$('gameType').textContent=mode==="quiz"?"QUICK QUIZ":mode==="gk"?"GENERAL KNOWLEDGE":mode==="number"?"NUMBER SPRINT":mode==="daily"?"DAILY CHALLENGE":"PICTURE PUZZLE";$('question').innerHTML=round[index].q;$('hint').textContent="Challenge "+(index+1)+" of "+round.length+" · Choose your answer";$('feedback').textContent="";$('next').classList.add('hidden');$('options').innerHTML="";round[index].a.forEach((a,i)=>{const b=document.createElement('button');b.className='option';if(mode==="picture")b.innerHTML=a;else b.textContent=a;b.onclick=()=>answer(i,b);$('options').appendChild(b)});$('playArea').scrollIntoView({behavior:'smooth',block:'center'});}
 function answer(i,btn){if(answered)return;answered=true;const item=round[index];[...$('options').children].forEach((b,j)=>{b.disabled=true;if(j===item.c)b.classList.add('correct')});if(i===item.c){score++;$('feedback').textContent="✨ Correct! Nice work."}else{btn.classList.add('wrong');$('feedback').textContent="Good try! "+item.h}$('next').textContent=index===round.length-1?"See results →":"Next →";$('next').classList.remove('hidden');}
 function nextQuestion(){if(index<round.length-1){index++;show();return}let p=Number(localStorage.qrPlayed||0)+1;localStorage.qrPlayed=p;if(mode==="quiz"&&score>Number(localStorage.qrBest||0))localStorage.qrBest=score;
 if(mode==="daily"){const today=localDateKey(),last=localStorage.qrDailyLast||"",streak=Number(localStorage.qrDailyStreak||0);if(last!==today){localStorage.qrDailyStreak=last===shiftDateKey(today,-1)?streak+1:1;localStorage.qrDailyLast=today;}}$('gameType').textContent="ROUND COMPLETE";$('question').textContent="You scored "+score+" out of "+round.length+"!";$('hint').textContent=score===round.length?"Perfect round — you're on fire!": "Every round makes your brain stronger. Try again and beat your score."; $('options').innerHTML="";$('feedback').textContent="🏆 Great effort!";$('next').textContent="Play again ↻";$('next').classList.remove('hidden');$('next').onclick=()=>{ $('next').onclick=nextQuestion; mode==="quiz"?startQuiz():mode==="gk"?startGK():mode==="number"?startNumber():mode==="daily"?startDaily():startPicture();};stats();}
