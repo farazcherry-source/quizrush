@@ -17,8 +17,8 @@
 <section class="stats"><div class="stat"><strong id="played">0</strong><span>Rounds played here</span></div><div class="stat"><strong id="best">0</strong><span>Best quiz score</span></div><div class="stat"><strong id="streak">0</strong><span>Day streak 🔥</span></div></section>
 <section id="games"><div class="section-head"><div><div class="tag">PICK YOUR CHALLENGE</div><h2>Choose your game</h2></div><p>Fresh fun starts with one tap.</p></div><div class="cards">
 <article class="game"><div class="emoji">🧩</div><h3>Quick Quiz</h3><p>10 random questions from a 500-question bank. Choose your level!</p><label for="difficulty" style="display:block;color:var(--muted);font-size:13px;margin:8px 0 5px">Difficulty</label><select id="difficulty" style="width:100%;padding:10px;border-radius:10px;background:var(--panel2);color:var(--ink);border:1px solid var(--line);margin-bottom:10px"><option value="easy">Easy</option><option value="medium" selected>Medium</option><option value="hard">Hard</option><option value="mixed">Mixed levels</option></select><button onclick="startQuiz()">Play quiz →</button></article>
-<article class="game"><div class="emoji">🔢</div><h3>Number Sprint</h3><p>Find the missing number in the pattern.</p><button onclick="startNumber()">Play now →</button></article>
-<article class="game"><div class="emoji">👀</div><h3>Picture Puzzle</h3><p>Use the clues and spot the odd one out.</p><button onclick="startPicture()">Solve puzzle →</button></article>
+<article class="game"><div class="emoji">🔢</div><h3>Number Sprint</h3><p>Solve 10 randomized number patterns from a 500-puzzle bank.</p><button onclick="startNumber()">Play now →</button></article>
+<article class="game"><div class="emoji">👀</div><h3>Picture Puzzle</h3><p>Solve 10 randomized visual challenges from a 500-puzzle bank.</p><button onclick="startPicture()">Solve puzzle →</button></article>
 </div></section>
 <section class="daily"><div><div class="tag">TODAY'S MINI CHALLENGE</div><h3 id="dailyTitle">Your daily brain boost is ready!</h3><p id="dailyCopy">Complete today’s challenge to build your streak.</p><p id="dailyStatus" class="tag"></p></div><button class="cta" onclick="startDaily()">Play today’s challenge →</button></section>
 <section class="play hidden" id="playArea" aria-live="polite"><div class="tag" id="gameType">QUIZ</div><h2 id="question">Question goes here</h2><p class="muted" id="hint"></p><div class="options" id="options"></div><div class="feedback" id="feedback"></div><button class="secondary hidden" id="next" onclick="nextQuestion()">Next →</button></section>
@@ -82,8 +82,37 @@ const dailyChallenges=[
 ];
 function startDaily(){const d=new Date();const day=Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/86400000);const item=dailyChallenges[((day%dailyChallenges.length)+dailyChallenges.length)%dailyChallenges.length];mode="daily";index=0;score=0;round=[item];show();}
 function startQuiz(){mode="quiz";index=0;score=0;const level=$("difficulty").value;const pool=level==="mixed"?quizBank:quizBank.filter(q=>q.difficulty===level);round=shuffle(pool).slice(0,10);show();}
-function startNumber(){mode="number";index=0;score=0;round=[{q:"What number comes next? 2, 6, 12, 20, 30, …",a:["36","40","42","44"],c:2,h:"The gaps increase by 2 each time: +4, +6, +8, +10…"},{q:"Find the missing number: 3, 9, 27, __, 243",a:["54","72","81","90"],c:2,h:"Each number is multiplied by 3."}];show();}
-function startPicture(){mode="picture";index=0;score=0;round=[{q:"🔴 🍎   🟡 🍌   🟢 🥦   🔵 🫐<br><br>Which item is the odd one out by category?",a:["🍎 Apple","🍌 Banana","🥦 Broccoli","🫐 Blueberry"],c:2,h:"Three are fruits. One is a vegetable."},{q:"🐟 🐟 🐟 🐠 🐟<br><br>Which symbol appears only once?",a:["🐟","🐠","Both","Neither"],c:1,h:"Look carefully at the fish shapes."}];show();}
+const numberSprintBank=[];
+function buildNumberSprintBank(){
+ const patterns=[
+  (i)=>{const s=2+i%17,d=2+(i*3)%13;return {seq:[0,1,2,3,4].map(n=>s+d*n),ans:s+d*5,h:"Add the same amount each time: +"+d+"."};},
+  (i)=>{const s=1+i%12;return {seq:[0,1,2,3,4].map(n=>(s+n)*(s+n)),ans:(s+5)*(s+5),h:"These are consecutive square numbers."};},
+  (i)=>{const s=2+i%8,m=2+i%3;return {seq:[0,1,2,3,4].map(n=>s*Math.pow(m,n)),ans:s*Math.pow(m,5),h:"Multiply by "+m+" each time."};},
+  (i)=>{const a=1+i%9,b=2+(i*3)%8,seq=[a,b];while(seq.length<5)seq.push(seq[seq.length-1]+seq[seq.length-2]);return {seq,ans:seq[3]+seq[4],h:"Each term is the sum of the two before it."};},
+  (i)=>{const s=3+i%20,d=1+i%8;return {seq:[0,1,2,3,4].map(n=>s+d*n*n),ans:s+d*25,h:"The gaps grow by "+(2*d)+" each step."};}
+ ];
+ for(let i=0;i<500;i++){const p=patterns[i%patterns.length](i);const correct=p.ans;let opts=shuffle([correct,correct+1+(i%7),Math.max(0,correct-(2+i%5)),correct+11+(i%13)]).map(String);numberSprintBank.push({q:"What number comes next? "+p.seq.join(", ")+", …",a:opts,c:opts.indexOf(String(correct)),h:p.h});}
+}
+buildNumberSprintBank();
+function startNumber(){mode="number";index=0;score=0;round=shuffle(numberSprintBank).slice(0,10);show();}
+const picturePuzzleBank=[];
+function buildPicturePuzzleBank(){
+ const sets=[
+  {group:"fruits",items:["🍎 Apple","🍌 Banana","🍇 Grapes","🥕 Carrot"],odd:3,why:"Three are fruits; carrot is a vegetable."},
+  {group:"animals",items:["🐶 Dog","🐱 Cat","🐰 Rabbit","🚲 Bicycle"],odd:3,why:"Three are animals; a bicycle is an object."},
+  {group:"transport",items:["🚗 Car","🚌 Bus","🚆 Train","🍉 Watermelon"],odd:3,why:"Three are forms of transport; watermelon is food."},
+  {group:"shapes",items:["🔺 Triangle","🟦 Square","⚪ Circle","🌳 Tree"],odd:3,why:"Three are geometric shapes; a tree is not."},
+  {group:"weather",items:["☀️ Sun","🌧️ Rain","❄️ Snow","🎸 Guitar"],odd:3,why:"Three relate to weather; a guitar is an instrument."},
+  {group:"sports",items:["⚽ Soccer ball","🏀 Basketball","🎾 Tennis ball","📚 Book"],odd:3,why:"Three are sports equipment; a book is not."},
+  {group:"food",items:["🍞 Bread","🧀 Cheese","🥚 Egg","🧦 Sock"],odd:3,why:"Three are foods; a sock is clothing."},
+  {group:"space",items:["🌍 Earth","🪐 Saturn","🌙 Moon","🏠 House"],odd:3,why:"Three are celestial objects; a house is not."},
+  {group:"colors",items:["🔴 Red","🔵 Blue","🟡 Yellow","🐘 Elephant"],odd:3,why:"Three are color symbols; an elephant is an animal."},
+  {group:"music",items:["🎹 Piano","🥁 Drum","🎻 Violin","🍕 Pizza"],odd:3,why:"Three are musical instruments; pizza is food."}
+ ];
+ for(let i=0;i<500;i++){const base=sets[i%sets.length],items=shuffle(base.items);const correct=items.findIndex(x=>x===base.items[base.odd]);picturePuzzleBank.push({q:"👀 Look at these four pictures:<br><br><span style='font-size:27px'>"+items.map(x=>x.split(" ")[0]).join("　")+"</span><br><br>Which one does not belong?",a:items,c:correct,h:base.why});}
+}
+buildPicturePuzzleBank();
+function startPicture(){mode="picture";index=0;score=0;round=shuffle(picturePuzzleBank).slice(0,10);show();}
 function show(){answered=false;$('playArea').classList.remove('hidden');$('gameType').textContent=mode==="quiz"?"QUICK QUIZ":mode==="number"?"NUMBER SPRINT":mode==="daily"?"DAILY CHALLENGE":"PICTURE PUZZLE";$('question').innerHTML=round[index].q;$('hint').textContent="Challenge "+(index+1)+" of "+round.length+" · Choose your answer";$('feedback').textContent="";$('next').classList.add('hidden');$('options').innerHTML="";round[index].a.forEach((a,i)=>{const b=document.createElement('button');b.className='option';b.textContent=a;b.onclick=()=>answer(i,b);$('options').appendChild(b)});$('playArea').scrollIntoView({behavior:'smooth',block:'center'});}
 function answer(i,btn){if(answered)return;answered=true;const item=round[index];[...$('options').children].forEach((b,j)=>{b.disabled=true;if(j===item.c)b.classList.add('correct')});if(i===item.c){score++;$('feedback').textContent="✨ Correct! Nice work."}else{btn.classList.add('wrong');$('feedback').textContent="Good try! "+item.h}$('next').textContent=index===round.length-1?"See results →":"Next →";$('next').classList.remove('hidden');}
 function nextQuestion(){if(index<round.length-1){index++;show();return}let p=Number(localStorage.qrPlayed||0)+1;localStorage.qrPlayed=p;if(mode==="quiz"&&score>Number(localStorage.qrBest||0))localStorage.qrBest=score;
