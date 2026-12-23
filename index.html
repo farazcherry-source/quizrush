@@ -385,7 +385,8 @@ function buildPicturePuzzleBank(){
   {q:"🔢 A number is multiplied by 3, then 8 is added. The result is 35. What was the original number?",a:["7","8","9","11"],c:2,h:"Work backwards: 35−8=27, then 27÷3=9."},
   {q:"🧩 In a line, Sam is 7th from the left and 9th from the right. How many people are in the line?",a:["14","15","16","17"],c:1,h:"Count Sam once: 7+9−1=15."},
   {q:"🧠 A snail climbs 3 metres each day and slips 2 metres each night. How many days to climb out of a 10-metre well?",a:["8","9","10","The snail never gets out"],c:0,h:"After 7 nights it is at 7 metres. On day 8 it climbs to 10 metres and gets out before slipping."},
-  {q:"🔢 What is the smallest positive number divisible by 2, 3, 4 and 5?",a:["30","40","50","60"],c:3,h:"The least common multiple of 2, 3, 4 and 5 is 60."}
+  {q:"🔢 What is the smallest positive number divisible by 2, 3, 4 and 5?",a:["30","40","50","60"],c:3,h:"The least common multiple of 2, 3, 4 and 5 is 60."},
+  {q:"🧠 A basket contains 5 red, 5 blue and 5 yellow balls. Without looking, what is the minimum number you must take to guarantee at least 3 balls of the same colour?",a:["5","6","7","8"],c:2,h:"You could take 2 of each colour in the first 6 picks. The 7th must make 3 of one colour."}
  ];
  for(const p of hardChallenges)picturePuzzleBank.push({...p,difficulty:"hard"});
 }
