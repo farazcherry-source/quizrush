@@ -40,12 +40,43 @@ kitchen:{name:"🍳 Kitchen",bins:[["dishes","🍽️","Dishes"],["food","🥕",
 bathroom:{name:"🛁 Bathroom",bins:[["laundry","🧺","Laundry"],["toiletries","🧴","Toiletries"],["towels","🧻","Towels"],["trash","🗑️","Rubbish"]],items:[["🩳","laundry"],["🧦","laundry"],["👕","laundry"],["🧴","toiletries"],["🪥","toiletries"],["🧼","toiletries"],["🧻","towels"],["🧺","towels"],["🛁","towels"],["🥤","trash"],["🧃","trash"],["🧻","trash"]]}
 };
 let room="bedroom",items=[],spots=[],selected=null,score=0,seconds=90,timer=null,active=false,level="easy",completed=new Set(),dailyKey=new Date().toISOString().slice(0,10);
-// Original, locally synthesised ambient soundtrack — no external or copyrighted audio.
-let audioCtx=null,musicGain=null,musicTimer=null,musicOn=false,musicStep=0;
-const melody=[{n:523.25,d:0},{n:659.25,d:2},{n:587.33,d:4},{n:783.99,d:6},{n:659.25,d:8},{n:587.33,d:10},{n:523.25,d:12},{n:392,d:14}];
-function playTone(freq,when,duration,volume,type="sine"){const osc=audioCtx.createOscillator(),gain=audioCtx.createGain();osc.type=type;osc.frequency.setValueAtTime(freq,when);gain.gain.setValueAtTime(0.0001,when);gain.gain.exponentialRampToValueAtTime(volume,when+0.06);gain.gain.exponentialRampToValueAtTime(0.0001,when+duration);osc.connect(gain);gain.connect(musicGain);osc.start(when);osc.stop(when+duration+0.03)}
-function musicBeat(){if(!musicOn||!audioCtx)return;const now=audioCtx.currentTime;const note=melody[musicStep%melody.length];playTone(note.n,now,1.15,0.12,"sine");if(musicStep%2===0){const chords=[[261.63,329.63,392],[220,261.63,329.63],[174.61,220,261.63],[196,246.94,293.66]];const chord=chords[Math.floor(musicStep/2)%chords.length];chord.forEach((n,i)=>playTone(n,now,1.8,0.025,"triangle"))}musicStep++}
-async function toggleMusic(){const btn=$("musicBtn");try{if(!audioCtx){const AC=window.AudioContext||window.webkitAudioContext;if(!AC){btn.textContent="♫ Music unavailable";return}audioCtx=new AC();musicGain=audioCtx.createGain();musicGain.gain.value=0.55;musicGain.connect(audioCtx.destination)}if(!musicOn){await audioCtx.resume();musicOn=true;musicStep=0;musicBeat();musicTimer=setInterval(musicBeat,650);btn.textContent="♫ Music: On";btn.setAttribute("aria-pressed","true")}else{musicOn=false;clearInterval(musicTimer);musicGain.gain.setTargetAtTime(0,audioCtx.currentTime,0.08);setTimeout(()=>{if(!musicOn&&audioCtx)audioCtx.suspend()},350);btn.textContent="♫ Music: Off";btn.setAttribute("aria-pressed","false");setTimeout(()=>{if(musicOn&&musicGain)musicGain.gain.setTargetAtTime(0.55,audioCtx.currentTime,0.12)},400)}}catch(e){btn.textContent="♫ Music unavailable"}}
+// Original cosy game soundtrack: plucky mallet melody, warm chords and a gentle beat.
+let audioCtx=null,musicGain=null,musicTimer=null,musicOn=false,musicStep=0,musicNextTime=0;
+const beatSeconds=60/92/2;
+const tune=[0,4,7,4,2,4,9,7,0,4,7,11,9,7,4,2,0,4,7,4,2,4,9,7,11,9,7,4,2,4,7,9];
+const scale=[261.63,293.66,329.63,392,440,523.25,587.33,659.25,783.99,880,1046.5,1174.66];
+const progressions=[[261.63,329.63,392],[220,261.63,329.63],[174.61,220,261.63],[196,246.94,293.66]];
+function envelopeTone(freq,when,duration,volume,wave="sine",decay=0.18,detune=0){
+ const osc=audioCtx.createOscillator(),gain=audioCtx.createGain();
+ osc.type=wave;osc.frequency.setValueAtTime(freq,when);osc.detune.value=detune;
+ gain.gain.setValueAtTime(0.0001,when);gain.gain.exponentialRampToValueAtTime(Math.max(0.0002,volume),when+0.012);
+ gain.gain.exponentialRampToValueAtTime(0.0001,when+duration);
+ osc.connect(gain);gain.connect(musicGain);osc.start(when);osc.stop(when+duration+0.04);
+}
+function scheduleMusicStep(){
+ if(!musicOn||!audioCtx)return;
+ const t=musicNextTime,step=musicStep%32,bar=Math.floor(step/8),chord=progressions[bar%4];
+ if(step%8===0){
+  chord.forEach((n,i)=>{envelopeTone(n/2,t,2.45,0.025,"triangle",1.8);envelopeTone(n,t,2.1,0.018,"sine",1.7)});
+  envelopeTone(chord[0]/2,t,1.1,0.075,"sine",0.8);
+ }
+ const idx=tune[step],freq=scale[idx];
+ if(step%2===0||[3,7].includes(step%8))envelopeTone(freq,t,step%2===0?0.42:0.22,0.095,"triangle",0.34);
+ if(step%8===0||step%8===4){
+  const kick=audioCtx.createOscillator(),kg=audioCtx.createGain();kick.type="sine";kick.frequency.setValueAtTime(105,t);kick.frequency.exponentialRampToValueAtTime(48,t+0.12);kg.gain.setValueAtTime(0.0001,t);kg.gain.exponentialRampToValueAtTime(0.055,t+0.008);kg.gain.exponentialRampToValueAtTime(0.0001,t+0.16);kick.connect(kg);kg.connect(musicGain);kick.start(t);kick.stop(t+0.18);
+ }
+ if(step%8===2||step%8===6)envelopeTone(1400,t,0.045,0.012,"sine",0.04);
+ musicStep++;musicNextTime+=beatSeconds;
+}
+function musicScheduler(){while(musicNextTime<audioCtx.currentTime+0.12)scheduleMusicStep()}
+async function toggleMusic(){
+ const btn=$("musicBtn");
+ try{
+  if(!audioCtx){const AC=window.AudioContext||window.webkitAudioContext;if(!AC){btn.textContent="♫ Music unavailable";return}audioCtx=new AC();musicGain=audioCtx.createGain();musicGain.gain.value=0;musicGain.connect(audioCtx.destination)}
+  if(!musicOn){await audioCtx.resume();musicOn=true;musicStep=0;musicNextTime=audioCtx.currentTime+0.04;musicGain.gain.cancelScheduledValues(audioCtx.currentTime);musicGain.gain.setTargetAtTime(0.32,audioCtx.currentTime,0.35);musicScheduler();musicTimer=setInterval(musicScheduler,45);btn.textContent="♫ Music: On";btn.setAttribute("aria-pressed","true")}
+  else{musicOn=false;clearInterval(musicTimer);musicGain.gain.setTargetAtTime(0,audioCtx.currentTime,0.16);btn.textContent="♫ Music: Off";btn.setAttribute("aria-pressed","false");setTimeout(()=>{if(!musicOn&&audioCtx)audioCtx.suspend()},800)}
+ }catch(e){btn.textContent="♫ Music unavailable"}
+}
 $("musicBtn").addEventListener("click",toggleMusic);
 function getCoins(){return Number(localStorage.getItem("roomRallyCoins")||0)}function setCoins(n){localStorage.setItem("roomRallyCoins",String(n));$("coins").textContent=n}
 function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
