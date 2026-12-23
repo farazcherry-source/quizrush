@@ -18,7 +18,7 @@
 <section id="games"><div class="section-head"><div><div class="tag">PICK YOUR CHALLENGE</div><h2>Choose your game</h2></div><p>Fresh fun starts with one tap.</p></div><div class="cards">
 <article class="game"><div class="emoji">🧩</div><h3>Quick Quiz</h3><p>10 random questions from a 500-question bank. Choose your level!</p><label for="difficulty" style="display:block;color:var(--muted);font-size:13px;margin:8px 0 5px">Difficulty</label><select id="difficulty" style="width:100%;padding:10px;border-radius:10px;background:var(--panel2);color:var(--ink);border:1px solid var(--line);margin-bottom:10px"><option value="easy">Easy</option><option value="medium" selected>Medium</option><option value="hard">Hard</option><option value="mixed">Mixed levels</option></select><button onclick="startQuiz()">Play quiz →</button></article>
 <article class="game"><div class="emoji">🔢</div><h3>Number Sprint</h3><p>Solve 10 randomized number patterns from a 500-puzzle bank.</p><label for="numberDifficulty" style="display:block;color:var(--muted);font-size:13px;margin:8px 0 5px">Difficulty</label><select id="numberDifficulty" style="width:100%;padding:10px;border-radius:10px;background:var(--panel2);color:var(--ink);border:1px solid var(--line);margin-bottom:10px"><option value="easy">Easy</option><option value="medium" selected>Medium</option><option value="hard">Hard</option><option value="mixed">Mixed levels</option></select><button onclick="startNumber()">Play now →</button></article>
-<article class="game"><div class="emoji">👀</div><h3>Picture Puzzle</h3><p>Solve 10 randomized visual challenges from a 500-puzzle bank.</p><label for="pictureDifficulty" style="display:block;color:var(--muted);font-size:13px;margin:8px 0 5px">Difficulty</label><select id="pictureDifficulty" style="width:100%;padding:10px;border-radius:10px;background:var(--panel2);color:var(--ink);border:1px solid var(--line);margin-bottom:10px"><option value="easy">Easy</option><option value="medium" selected>Medium</option><option value="hard">Hard</option><option value="mixed">Mixed levels</option></select><button onclick="startPicture()">Solve puzzle →</button></article>
+<article class="game"><div class="emoji">👀</div><h3>Picture Puzzle</h3><p>Crack visual logic challenges. Choose Easy, Medium or Hard.</p><label for="pictureDifficulty" style="display:block;color:var(--muted);font-size:13px;margin:8px 0 5px">Difficulty</label><select id="pictureDifficulty" style="width:100%;padding:10px;border-radius:10px;background:var(--panel2);color:var(--ink);border:1px solid var(--line);margin-bottom:10px"><option value="easy">Easy</option><option value="medium" selected>Medium</option><option value="hard">Hard</option><option value="mixed">Mixed levels</option></select><button onclick="startPicture()">Solve puzzle →</button></article>
 <article class="game"><div class="emoji">🌎</div><h3>General Knowledge</h3><p>Explore geography, science, history, sports, culture and more.</p><label for="gkDifficulty" style="display:block;color:var(--muted);font-size:13px;margin:8px 0 5px">Difficulty</label><select id="gkDifficulty" style="width:100%;padding:10px;border-radius:10px;background:var(--panel2);color:var(--ink);border:1px solid var(--line);margin-bottom:10px"><option value="easy">Easy</option><option value="medium" selected>Medium</option><option value="hard">Hard</option><option value="mixed">Mixed levels</option></select><button onclick="startGK()">Play GK quiz →</button></article>
 </div></section>
 <section class="daily"><div><div class="tag">TODAY'S MINI CHALLENGE</div><h3 id="dailyTitle">Your daily brain boost is ready!</h3><p id="dailyCopy">Complete today’s challenge to build your streak.</p><p id="dailyStatus" class="tag"></p></div><button class="cta" onclick="startDaily()">Play today’s challenge →</button></section>
@@ -262,18 +262,78 @@ function startNumber(){mode="number";index=0;score=0;const level=$("numberDiffic
 const picturePuzzleBank=[];
 function buildPicturePuzzleBank(){
  const sets=[
-  {group:"fruits",items:["🍎 Apple","🍌 Banana","🍇 Grapes","🥕 Carrot"],odd:3,why:"Three are fruits; carrot is a vegetable."},
-  {group:"animals",items:["🐶 Dog","🐱 Cat","🐰 Rabbit","🚲 Bicycle"],odd:3,why:"Three are animals; a bicycle is an object."},
-  {group:"transport",items:["🚗 Car","🚌 Bus","🚆 Train","🍉 Watermelon"],odd:3,why:"Three are forms of transport; watermelon is food."},
-  {group:"shapes",items:["🔺 Triangle","🟦 Square","⚪ Circle","🌳 Tree"],odd:3,why:"Three are geometric shapes; a tree is not."},
-  {group:"weather",items:["☀️ Sun","🌧️ Rain","❄️ Snow","🎸 Guitar"],odd:3,why:"Three relate to weather; a guitar is an instrument."},
-  {group:"sports",items:["⚽ Soccer ball","🏀 Basketball","🎾 Tennis ball","📚 Book"],odd:3,why:"Three are sports equipment; a book is not."},
-  {group:"food",items:["🍞 Bread","🧀 Cheese","🥚 Egg","🧦 Sock"],odd:3,why:"Three are foods; a sock is clothing."},
-  {group:"space",items:["🌍 Earth","🪐 Saturn","🌙 Moon","🏠 House"],odd:3,why:"Three are celestial objects; a house is not."},
-  {group:"colors",items:["🔴 Red","🔵 Blue","🟡 Yellow","🐘 Elephant"],odd:3,why:"Three are color symbols; an elephant is an animal."},
-  {group:"music",items:["🎹 Piano","🥁 Drum","🎻 Violin","🍕 Pizza"],odd:3,why:"Three are musical instruments; pizza is food."}
+ // EASY: direct visual categories
+ {difficulty:"easy",items:["🍎 Apple","🍌 Banana","🍇 Grapes","🥕 Carrot"],odd:3,why:"The first three are fruits. A carrot is a vegetable."},
+ {difficulty:"easy",items:["🐶 Dog","🐱 Cat","🐰 Rabbit","🚲 Bicycle"],odd:3,why:"The first three are animals. A bicycle is a vehicle."},
+ {difficulty:"easy",items:["🚗 Car","🚌 Bus","🚆 Train","🍉 Watermelon"],odd:3,why:"The first three are ways to travel. A watermelon is food."},
+ {difficulty:"easy",items:["🔺 Triangle","🟦 Square","⚪ Circle","🌳 Tree"],odd:3,why:"The first three are geometric shapes. A tree is a living thing."},
+ {difficulty:"easy",items:["☀️ Sun","🌧️ Rain","❄️ Snow","🎸 Guitar"],odd:3,why:"The first three are weather or sky-related. A guitar is an instrument."},
+ {difficulty:"easy",items:["⚽ Soccer ball","🏀 Basketball","🎾 Tennis ball","📚 Book"],odd:3,why:"The first three are used in sports. A book is for reading."},
+ {difficulty:"easy",items:["🍞 Bread","🧀 Cheese","🥚 Egg","🧦 Sock"],odd:3,why:"The first three are foods. A sock is clothing."},
+ {difficulty:"easy",items:["🌍 Earth","🪐 Saturn","🌙 Moon","🏠 House"],odd:3,why:"The first three are objects in space. A house is on Earth."},
+ {difficulty:"easy",items:["🎹 Piano","🥁 Drum","🎻 Violin","🍕 Pizza"],odd:3,why:"The first three are musical instruments. Pizza is food."},
+ {difficulty:"easy",items:["✈️ Airplane","🚁 Helicopter","🚀 Rocket","🛏️ Bed"],odd:3,why:"The first three fly. A bed does not."},
+ {difficulty:"easy",items:["🐟 Fish","🐬 Dolphin","🦈 Shark","🦅 Eagle"],odd:3,why:"The first three live in water. An eagle is a bird."},
+ {difficulty:"easy",items:["🥛 Milk","🧃 Juice","💧 Water","🪨 Rock"],odd:3,why:"The first three are drinks. A rock is not drinkable."},
+ {difficulty:"easy",items:["🌷 Tulip","🌹 Rose","🌻 Sunflower","🍄 Mushroom"],odd:3,why:"The first three are flowers. A mushroom is a fungus."},
+ {difficulty:"easy",items:["🧤 Glove","🧢 Cap","🧦 Sock","🍴 Fork"],odd:3,why:"The first three are worn on the body. A fork is a utensil."},
+ {difficulty:"easy",items:["🔑 Key","🔒 Lock","🚪 Door","🍦 Ice cream"],odd:3,why:"The first three are related to opening or securing an entrance. Ice cream is food."},
+ {difficulty:"easy",items:["🐄 Cow","🐑 Sheep","🐐 Goat","🦁 Lion"],odd:3,why:"The first three are commonly raised as farm livestock. A lion is a wild predator."},
+ {difficulty:"easy",items:["🟥 Red","🟦 Blue","🟨 Yellow","🍋 Lemon"],odd:3,why:"The first three are color symbols. A lemon is an object."},
+ {difficulty:"easy",items:["🪥 Toothbrush","🧼 Soap","🧴 Shampoo","📱 Phone"],odd:3,why:"The first three are used for personal cleaning. A phone is not."},
+ {difficulty:"easy",items:["🏏 Cricket bat","⚾ Baseball bat","🎾 Tennis racket","🥄 Spoon"],odd:3,why:"The first three are sports equipment used to hit a ball. A spoon is not."},
+ {difficulty:"easy",items:["🌲 Pine tree","🌴 Palm tree","🌳 Oak tree","🐍 Snake"],odd:3,why:"The first three are trees. A snake is an animal."},
+ // MEDIUM: more specific relationships
+ {difficulty:"medium",items:["🕰️ Clock","⏱️ Stopwatch","⌛ Hourglass","🌡️ Thermometer"],odd:3,why:"The first three measure or represent time. A thermometer measures temperature."},
+ {difficulty:"medium",items:["🧭 Compass","📏 Ruler","⚖️ Scale","🔭 Telescope"],odd:3,why:"The first three can give a measurable direction, length or weight. A telescope magnifies distant objects."},
+ {difficulty:"medium",items:["🦇 Bat","🐋 Whale","🐬 Dolphin","🐟 Salmon"],odd:0,why:"The whale, dolphin and salmon are aquatic animals. A bat is a flying mammal."},
+ {difficulty:"medium",items:["🌵 Cactus","🌴 Palm","🌲 Pine","🍄 Mushroom"],odd:3,why:"The first three are plants. A mushroom belongs to the fungi kingdom."},
+ {difficulty:"medium",items:["🥁 Drum","🎸 Guitar","🎺 Trumpet","🎤 Microphone"],odd:3,why:"The first three produce musical notes. A microphone captures sound."},
+ {difficulty:"medium",items:["🧊 Ice","💨 Steam","💧 Liquid water","🔥 Flame"],odd:3,why:"The first three are states or forms of water. A flame is not water."},
+ {difficulty:"medium",items:["🦋 Butterfly","🐝 Bee","🐜 Ant","🕷️ Spider"],odd:3,why:"The first three are insects with six legs. A spider is an arachnid with eight legs."},
+ {difficulty:"medium",items:["🗽 Statue of Liberty","🗼 Eiffel Tower","🏛️ Parthenon","🌋 Volcano"],odd:3,why:"The first three are human-made landmarks. A volcano is a natural landform."},
+ {difficulty:"medium",items:["🥶 Freezing","🫠 Melting","💨 Evaporation","🌱 Germination"],odd:3,why:"The first three describe changes of state. Germination is a plant beginning to grow."},
+ {difficulty:"medium",items:["🦴 Skeleton","🫀 Heart","🫁 Lungs","🧠 Brain"],odd:0,why:"The heart, lungs and brain are organs. A skeleton is the body's supporting framework."},
+ {difficulty:"medium",items:["📕 Novel","📰 Newspaper","📓 Diary","🎬 Movie"],odd:3,why:"The first three are read as written texts. A movie is primarily watched."},
+ {difficulty:"medium",items:["🌑 New moon","🌒 Crescent moon","🌕 Full moon","☀️ Solar eclipse"],odd:3,why:"The first three are phases of the Moon. A solar eclipse is an astronomical event."},
+ {difficulty:"medium",items:["🧂 Salt","🍬 Sugar","🍋 Citric acid","🫒 Olive oil"],odd:3,why:"The first three are commonly encountered as crystalline or powdered kitchen ingredients. Olive oil is a liquid fat."},
+ {difficulty:"medium",items:["🛶 Canoe","⛵ Sailboat","🚣 Rowboat","🚜 Tractor"],odd:3,why:"The first three are watercraft. A tractor is a land vehicle."},
+ {difficulty:"medium",items:["🦘 Kangaroo","🐨 Koala","🦔 Echidna","🐅 Tiger"],odd:3,why:"The first three are native Australian mammals. A tiger is not."},
+ {difficulty:"medium",items:["♟️ Chess","🎲 Backgammon","🀄 Mahjong","🏊 Swimming"],odd:3,why:"The first three are strategy or board games. Swimming is a physical sport."},
+ {difficulty:"medium",items:["🌐 Website","📧 Email","💬 Chat message","📦 Cardboard box"],odd:3,why:"The first three are ways to communicate digitally. A cardboard box is physical packaging."},
+ {difficulty:"medium",items:["🧪 Beaker","⚗️ Flask","🧫 Petri dish","🔨 Hammer"],odd:3,why:"The first three are laboratory containers. A hammer is a tool."},
+ {difficulty:"medium",items:["🦉 Owl","🦅 Eagle","🦜 Parrot","🦇 Bat"],odd:3,why:"The first three are birds with feathers and beaks. A bat is a mammal."},
+ {difficulty:"medium",items:["🧵 Thread","🪡 Needle","🧶 Yarn","🪚 Saw"],odd:3,why:"The first three are used in sewing or knitting. A saw is used for cutting."},
+ // HARD: subtler classification and reasoning
+ {difficulty:"hard",items:["🦭 Seal","🦦 Otter","🐻 Polar bear","🐧 Penguin"],odd:3,why:"The seal, otter and polar bear are mammals. A penguin is a bird."},
+ {difficulty:"hard",items:["🌽 Corn","🍅 Tomato","🥒 Cucumber","🍓 Strawberry"],odd:3,why:"Corn, tomato and cucumber are commonly treated as vegetables in cooking. Strawberry is a dessert fruit; botanically the tomato and cucumber are fruits, so use the culinary grouping."},
+ {difficulty:"hard",items:["🪐 Jupiter","🪐 Saturn","🔴 Mars","🌙 Moon"],odd:3,why:"Jupiter, Saturn and Mars are planets orbiting the Sun. The Moon orbits Earth."},
+ {difficulty:"hard",items:["🦎 Lizard","🐍 Snake","🐢 Turtle","🐸 Frog"],odd:3,why:"The lizard, snake and turtle are reptiles. A frog is an amphibian."},
+ {difficulty:"hard",items:["🧊 Ice cube","❄️ Snowflake","🌨️ Hailstone","💎 Diamond"],odd:3,why:"Ice, snow and hail are frozen water. Diamond is a mineral."},
+ {difficulty:"hard",items:["🧲 Magnet","⚡ Battery","🔋 Cell","🪞 Mirror"],odd:3,why:"The magnet, battery and cell are associated with magnetism or electrical energy. A mirror reflects light."},
+ {difficulty:"hard",items:["🦩 Flamingo","🦢 Swan","🦆 Duck","🦚 Peacock"],odd:3,why:"Flamingos, swans and ducks are strongly associated with aquatic habitats. Peacocks are primarily terrestrial."},
+ {difficulty:"hard",items:["📐 Triangle","🧊 Cube","⚽ Sphere","🥫 Cylinder"],odd:0,why:"A cube, sphere and cylinder are three-dimensional solids. A triangle is a two-dimensional shape."},
+ {difficulty:"hard",items:["🌋 Volcano","🌊 Tsunami","🌪️ Tornado","🌈 Rainbow"],odd:3,why:"A volcano, tsunami and tornado can be destructive natural hazards. A rainbow is an optical phenomenon."},
+ {difficulty:"hard",items:["🦴 Femur","🦴 Humerus","🦴 Tibia","🫀 Aorta"],odd:3,why:"The femur, humerus and tibia are bones. The aorta is a blood vessel."},
+ {difficulty:"hard",items:["🪸 Coral","🧽 Sponge","🪼 Jellyfish","🐚 Clam"],odd:3,why:"Coral, sponge and jellyfish are not molluscs. A clam is a mollusc with a shell."},
+ {difficulty:"hard",items:["🧬 DNA","🧬 RNA","🧫 Chromosome","🩸 Hemoglobin"],odd:3,why:"DNA, RNA and chromosomes carry or organize genetic information. Hemoglobin transports oxygen."},
+ {difficulty:"hard",items:["🌙 Lunar eclipse","☀️ Solar eclipse","🌠 Meteor shower","🌊 High tide"],odd:3,why:"A lunar eclipse, solar eclipse and meteor shower are visible astronomical events. High tide is an ocean-level cycle."},
+ {difficulty:"hard",items:["🦈 Shark","🐬 Dolphin","🐊 Crocodile","🐟 Tuna"],odd:2,why:"Sharks, dolphins and tuna are fully aquatic animals. Crocodiles are semi-aquatic reptiles."},
+ {difficulty:"hard",items:["🧪 Oxygen","💨 Nitrogen","🎈 Helium","🧂 Sodium"],odd:3,why:"Oxygen, nitrogen and helium are gases at room temperature. Sodium is a solid metal."},
+ {difficulty:"hard",items:["🏰 Castle","🏟️ Stadium","🏛️ Museum","🌉 Canyon"],odd:3,why:"A castle, stadium and museum are human-built structures. A canyon is a natural landform."},
+ {difficulty:"hard",items:["🦋 Butterfly","🐛 Caterpillar","🪰 Fly","🕷️ Spider"],odd:3,why:"Butterflies, caterpillars and flies are insects. A spider is an arachnid."},
+ {difficulty:"hard",items:["🧭 North","🧭 South","🧭 East","⏫ Up"],odd:3,why:"North, south and east are compass directions. Up is a vertical orientation, not a compass point."},
+ {difficulty:"hard",items:["🥇 Gold","🥈 Silver","🥉 Bronze","💎 Quartz"],odd:3,why:"Gold, silver and bronze are metals used for medals. Quartz is a mineral, not a metal."},
+ {difficulty:"hard",items:["🌡️ Celsius","🌡️ Fahrenheit","🌡️ Kelvin","📏 Meter"],odd:3,why:"Celsius, Fahrenheit and Kelvin are temperature scales. A meter is a unit of length."}
  ];
- for(let i=0;i<500;i++){const base=sets[i%sets.length],items=shuffle(base.items);const correct=items.findIndex(x=>x===base.items[base.odd]);const difficulty=i%sets.length<4?"easy":i%sets.length<7?"medium":"hard";picturePuzzleBank.push({q:"👀 Look at these four pictures:<br><br><span style='font-size:27px'>"+items.map(x=>x.split(" ")[0]).join("　")+"</span><br><br>Which one does not belong?",a:items,c:correct,h:base.why,difficulty});}
+ for(const base of sets){
+  const items=shuffle(base.items);
+  const correct=items.findIndex(x=>x===base.items[base.odd]);
+  picturePuzzleBank.push({
+   q:"🧠 Spot the odd one out:<br><br><span style='font-size:30px;line-height:2'>"+items.map(x=>x.split(" ")[0]).join("　")+"</span><br><br>Which picture breaks the hidden rule?",
+   a:items,c:correct,h:base.why,difficulty:base.difficulty
+  });
+ }
 }
 buildPicturePuzzleBank();
 function startPicture(){mode="picture";index=0;score=0;const level=$("pictureDifficulty").value;const pool=level==="mixed"?picturePuzzleBank:picturePuzzleBank.filter(q=>q.difficulty===level);round=selectFreshRound(pool,"picture_"+level);show();}
