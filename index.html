@@ -2,349 +2,62 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#10152b">
-<meta name="description" content="QuizRush — quick quizzes, brain games and picture puzzles. Challenge your mind, beat your best score and play every day.">
-<title>QuizRush — Play Smart. Have Fun.</title>
+<meta name="theme-color" content="#f5f1e8"><meta name="description" content="Tidy House — a cozy cleaning, organising and decorating game.">
+<title>Tidy House — Make every room feel like home</title>
 <style>
-:root{--bg:#0c1022;--panel:#151c35;--panel2:#1c2544;--ink:#f5f7ff;--muted:#aab4d1;--cyan:#5ee7e0;--violet:#9b8cff;--pink:#ff7eb6;--line:#2c3659}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 15% 0%,#202650 0,transparent 38%),var(--bg);color:var(--ink);font:16px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}button{font:inherit;cursor:pointer}.wrap{max-width:1120px;margin:auto;padding:0 22px}.top{display:flex;align-items:center;justify-content:space-between;padding:22px 0}.brand{font-size:25px;font-weight:900;letter-spacing:-1px}.brand span{color:var(--cyan)}.pill{border:1px solid var(--line);border-radius:99px;padding:8px 13px;color:var(--muted);font-size:13px}.hero{padding:54px 0 36px;display:grid;grid-template-columns:1.2fr .8fr;gap:30px;align-items:center}.eyebrow{color:var(--cyan);font-weight:800;text-transform:uppercase;letter-spacing:2px;font-size:12px}.hero h1{font-size:clamp(40px,7vw,72px);line-height:1.02;letter-spacing:-3px;margin:13px 0}.hero h1 em{font-style:normal;color:var(--cyan)}.hero p{color:var(--muted);max-width:530px;font-size:18px}.cta{background:linear-gradient(100deg,var(--cyan),#a5f5d0);color:#10172c;border:0;border-radius:13px;padding:13px 20px;font-weight:900;margin-top:12px}.orb{min-height:260px;display:grid;place-items:center;position:relative}.orb .bubble{width:220px;height:220px;border-radius:50%;background:linear-gradient(135deg,#5ee7e0,#9b8cff 65%,#ff7eb6);display:grid;place-items:center;font-size:94px;box-shadow:0 0 90px #8d8aff55}.float{position:absolute;background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:10px 14px;font-weight:800}.f1{top:22px;left:0}.f2{bottom:18px;right:0}.section-head{display:flex;justify-content:space-between;align-items:end;margin:25px 0 16px}.section-head h2{margin:0;font-size:25px}.section-head p{margin:0;color:var(--muted);font-size:13px}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.game{background:linear-gradient(145deg,var(--panel),#11182f);border:1px solid var(--line);border-radius:19px;padding:20px;min-height:190px;transition:.2s}.game:hover{transform:translateY(-4px);border-color:#6875b3}.emoji{font-size:30px}.game h3{margin:10px 0 4px}.game p{margin:0 0 15px;color:var(--muted);font-size:14px}.game button,.option,.secondary{background:var(--panel2);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:9px 13px;font-weight:700}.game button:hover,.option:hover{border-color:var(--cyan)}.daily{margin:28px 0;background:linear-gradient(110deg,#222d57,#27224e);border:1px solid #48517e;border-radius:20px;padding:22px;display:flex;justify-content:space-between;align-items:center;gap:18px}.daily h3{margin:0 0 4px}.daily p{margin:0;color:var(--muted)}.play{margin:30px 0;background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:24px;min-height:220px}.play h2{margin:0 0 5px}.play .muted{color:var(--muted)}.options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:18px}.option{text-align:left}.option.correct{border-color:#53df9b;background:#153b38}.option.wrong{border-color:#ff7795;background:#422238}.feedback{margin-top:14px;font-weight:800}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:25px 0}.stat{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px}.stat strong{display:block;font-size:25px}.stat span{color:var(--muted);font-size:13px}footer{border-top:1px solid var(--line);margin-top:45px;padding:25px 0;color:var(--muted);font-size:13px;display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}.hidden{display:none}.tag{font-size:11px;color:var(--cyan);font-weight:800;letter-spacing:1px}
-@media(max-width:720px){.hero{grid-template-columns:1fr;padding-top:30px}.orb{min-height:210px}.orb .bubble{width:170px;height:170px;font-size:72px}.cards{grid-template-columns:1fr}.daily{align-items:flex-start;flex-direction:column}.stats{grid-template-columns:repeat(3,1fr)}.play{padding:18px}.options{grid-template-columns:1fr}.section-head p{display:none}}
+:root{--cream:#f6f2e9;--paper:#fffdf8;--ink:#25372f;--muted:#718078;--green:#527b62;--mint:#dcebdd;--peach:#f3d8c7;--yellow:#f5e5ae;--line:#e5e1d7;--shadow:0 14px 40px #344c3812}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font:15px/1.5 ui-rounded,"Segoe UI",system-ui,sans-serif}button{font:inherit;cursor:pointer}button:focus-visible{outline:3px solid #d29b54;outline-offset:3px}.shell{max-width:1120px;margin:auto;padding:18px 22px 55px}.nav{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:10px 0 18px}.logo{display:flex;align-items:center;gap:10px;font-size:22px;font-weight:900;letter-spacing:-.8px}.logoMark{display:grid;place-items:center;width:42px;height:42px;border-radius:14px;background:var(--mint);font-size:24px}.navright{display:flex;align-items:center;gap:9px}.coin{background:var(--paper);border:1px solid var(--line);padding:9px 13px;border-radius:30px;font-weight:800}.smallbtn,.primary,.secondary{border:0;border-radius:13px;padding:11px 16px;font-weight:800}.smallbtn,.secondary{background:var(--paper);color:var(--ink);border:1px solid var(--line)}.primary{background:var(--green);color:white;box-shadow:0 5px 0 #385c45}.primary:active{transform:translateY(2px);box-shadow:0 3px 0 #385c45}.hero{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:24px;padding:28px 0 30px}.eyebrow{display:inline-block;padding:6px 11px;border-radius:30px;background:var(--mint);color:#385c45;font-size:12px;font-weight:900;letter-spacing:.08em;text-transform:uppercase}.hero h1{font-size:clamp(38px,6vw,64px);line-height:.99;letter-spacing:-3px;margin:15px 0}.hero h1 em{font-style:normal;color:var(--green)}.hero p{font-size:17px;color:var(--muted);max-width:440px}.heroart{min-height:280px;border-radius:28px;background:#e4eddf;display:grid;place-items:center;position:relative;overflow:hidden}.house{font-size:150px;filter:drop-shadow(0 12px 5px #50694c22);z-index:1}.spark{position:absolute;font-size:30px}.s1{top:18%;left:18%}.s2{top:16%;right:17%}.s3{bottom:16%;left:23%}.s4{bottom:18%;right:19%}.sectionhead{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:14px 0}.sectionhead h2{font-size:24px;letter-spacing:-.7px;margin:0}.sectionhead p{margin:3px 0 0;color:var(--muted)}.rooms{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}.roomcard{background:var(--paper);border:1px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:var(--shadow);text-align:left;padding:0;color:var(--ink);transition:transform .18s,border .18s}.roomcard:hover{transform:translateY(-3px);border-color:#a9c4ad}.roomart{height:132px;display:grid;place-items:center;font-size:65px;position:relative}.roomart span{filter:drop-shadow(0 5px 2px #26372c17)}.roomcard:nth-child(1) .roomart{background:#e8eee0}.roomcard:nth-child(2) .roomart{background:#f5e5d8}.roomcard:nth-child(3) .roomart{background:#e4edf0}.roomcard:nth-child(4) .roomart{background:#f1e9cf}.roominfo{padding:12px 14px 15px}.roominfo strong{display:block;font-size:16px}.roominfo small{color:var(--muted)}.roominfo .tag{float:right;color:var(--green);font-weight:800}.daily{margin-top:22px;padding:18px 20px;background:var(--mint);border-radius:20px;display:flex;justify-content:space-between;align-items:center;gap:15px}.daily h3{margin:0;font-size:18px}.daily p{margin:3px 0 0;color:#587260}.dailyIcon{font-size:38px}.footer{text-align:center;color:var(--muted);font-size:12px;padding:28px 0 0}
+#gameView{display:none}.gameTop{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:16px 0}.gameTitle h1{font-size:30px;letter-spacing:-1px;margin:0}.gameTitle p{margin:3px 0;color:var(--muted)}.gameLayout{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(250px,.7fr);gap:16px}.playcard,.taskcard{background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:15px;box-shadow:var(--shadow)}.sceneHead{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:10px}.sceneHead strong{font-size:16px}.timer{background:var(--yellow);padding:7px 11px;border-radius:20px;font-weight:900}.scene{height:390px;position:relative;overflow:hidden;border:3px solid #d7dfd1;border-radius:16px;background:linear-gradient(#dce9e2 0 68%,#c99d76 68%);touch-action:pan-y}.scene:before{content:"";position:absolute;left:8%;top:9%;width:26%;height:35%;border:8px solid #fff8e9;border-radius:7px;background:linear-gradient(90deg,#9dc9d4 49%,#d8edf0 50%);box-shadow:0 3px 0 #b3a88d}.scene:after{content:"";position:absolute;right:8%;top:12%;width:17%;height:51%;border:7px solid #866448;border-radius:9px 9px 0 0;background:#d8b58a}.floorRug{position:absolute;z-index:0;left:25%;bottom:5%;width:52%;height:25%;border-radius:50%;background:#e6c9b7;border:5px solid #d0aa96}.mess{position:absolute;z-index:2;width:60px;height:60px;border:2px solid #ffffffb8;border-radius:15px;background:#fff;box-shadow:0 5px 12px #334b3530;font-size:31px;display:grid;place-items:center;touch-action:none;user-select:none;cursor:grab}.mess.selected{outline:4px solid #f0c86e;transform:scale(1.08)}.mess.done{opacity:.16;filter:grayscale(1);pointer-events:none}.spot{position:absolute;z-index:3;width:38px;height:38px;border:2px solid white;border-radius:50%;background:#fff1b9;color:#936b24;font-size:21px;box-shadow:0 0 18px #fff;display:grid;place-items:center}.spot.done{opacity:.22;pointer-events:none}.bins{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-top:12px}.bin{background:#f2f5ed;border:1px dashed #b5c8b5;border-radius:12px;padding:8px 3px;text-align:center;color:#536b59;min-height:66px;font-weight:750;font-size:12px}.bin b{display:block;font-size:23px}.bin.active{background:#dcebdd;border:2px solid var(--green)}.taskcard h3{margin:3px 0 10px}.task{padding:11px;border-radius:12px;background:#f5f4ed;margin:8px 0;color:#65736a;font-size:13px}.task.done{background:#e4f1e4;color:#466b4c}.task.done b:before{content:"✓ "}.progressline{height:9px;border-radius:10px;background:#e8e9df;overflow:hidden;margin:9px 0 14px}.progressline span{display:block;height:100%;width:0;background:#7fa886;transition:width .2s}.gameActions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.feedback{min-height:36px;margin:10px 0 0;color:var(--green);font-weight:800}.muted{color:var(--muted);font-size:12px}.endpanel{display:none;margin-top:13px;padding:14px;border-radius:14px;background:#e5f0e3}.endpanel h3{margin:0 0 4px}.endpanel p{margin:0 0 10px;color:#587260}
+@media(max-width:760px){.hero{grid-template-columns:1fr;padding-top:14px}.heroart{min-height:210px}.house{font-size:120px}.rooms{grid-template-columns:repeat(2,1fr)}.gameLayout{grid-template-columns:1fr}.scene{height:340px}.gameTitle h1{font-size:25px}.shell{padding:12px 14px 35px}.nav{padding-bottom:8px}.daily{align-items:flex-start}.mess{width:54px;height:54px;font-size:28px}}
+@media(max-width:390px){.bins{grid-template-columns:repeat(2,1fr)}.rooms{gap:9px}.roomart{height:110px}.navright .smallbtn{display:none}}
 </style>
 </head>
-<body><div class="wrap">
-<header class="top"><div class="brand">⚡ Quiz<span>Rush</span></div><div class="pill">A little challenge every day ✨</div></header>
-<main>
-<section class="hero"><div><div class="eyebrow">Think fast. Play smart.</div><h1>Your brain's new<br><em>playground.</em></h1><p>Jump into quick quizzes, clever brain games and picture puzzles. Sharpen your mind one fun challenge at a time.</p><button class="cta" onclick="document.getElementById('games').scrollIntoView({behavior:'smooth'})">Explore games ↓</button></div><div class="orb"><div class="bubble">🧠</div><div class="float f1">⚡ Quick thinking</div><div class="float f2">🎯 Beat your best</div></div></section>
-<section class="stats"><div class="stat"><strong id="played">0</strong><span>Rounds played here</span></div><div class="stat"><strong id="best">0</strong><span>Best quiz score</span></div><div class="stat"><strong id="streak">0</strong><span>Day streak 🔥</span></div></section>
-<section id="games"><div class="section-head"><div><div class="tag">PICK YOUR CHALLENGE</div><h2>Choose your game</h2></div><p>Fresh fun starts with one tap.</p></div><div class="cards">
-<article class="game"><div class="emoji">🧩</div><h3>Quick Quiz</h3><p>10 random questions from a 500-question bank. Choose your level!</p><label for="difficulty" style="display:block;color:var(--muted);font-size:13px;margin:8px 0 5px">Difficulty</label><select id="difficulty" style="width:100%;padding:10px;border-radius:10px;background:var(--panel2);color:var(--ink);border:1px solid var(--line);margin-bottom:10px"><option value="easy">Easy</option><option value="medium" selected>Medium</option><option value="hard">Hard</option><option value="mixed">Mixed levels</option></select><button onclick="startQuiz()">Play quiz →</button></article>
-<article class="game"><div class="emoji">🔢</div><h3>Number Sprint</h3><p>Solve 10 randomized number patterns from a 500-puzzle bank.</p><label for="numberDifficulty" style="display:block;color:var(--muted);font-size:13px;margin:8px 0 5px">Difficulty</label><select id="numberDifficulty" style="width:100%;padding:10px;border-radius:10px;background:var(--panel2);color:var(--ink);border:1px solid var(--line);margin-bottom:10px"><option value="easy">Easy</option><option value="medium" selected>Medium</option><option value="hard">Hard</option><option value="mixed">Mixed levels</option></select><button onclick="startNumber()">Play now →</button></article>
-<article class="game"><div class="emoji">👀</div><h3>Picture Puzzle</h3><p>Crack visual logic challenges. Choose Easy, Medium or Hard.</p><label for="pictureDifficulty" style="display:block;color:var(--muted);font-size:13px;margin:8px 0 5px">Difficulty</label><select id="pictureDifficulty" style="width:100%;padding:10px;border-radius:10px;background:var(--panel2);color:var(--ink);border:1px solid var(--line);margin-bottom:10px"><option value="easy">Easy</option><option value="medium" selected>Medium</option><option value="hard">Hard</option><option value="mixed">Mixed levels</option></select><button onclick="startPicture()">Solve puzzle →</button></article>
-<article class="game"><div class="emoji">🌎</div><h3>General Knowledge</h3><p>Explore geography, science, history, sports, culture and more.</p><label for="gkDifficulty" style="display:block;color:var(--muted);font-size:13px;margin:8px 0 5px">Difficulty</label><select id="gkDifficulty" style="width:100%;padding:10px;border-radius:10px;background:var(--panel2);color:var(--ink);border:1px solid var(--line);margin-bottom:10px"><option value="easy">Easy</option><option value="medium" selected>Medium</option><option value="hard">Hard</option><option value="mixed">Mixed levels</option></select><button onclick="startGK()">Play GK quiz →</button></article>
-<article class="game"><div class="emoji">🏠</div><h3>Tidy House</h3><p>Sort clutter, clean messy spots and race the clock across four rooms.</p><label for="tidyDifficulty" style="display:block;color:var(--muted);font-size:13px;margin:8px 0 5px">Difficulty</label><select id="tidyDifficulty" style="width:100%;padding:10px;border-radius:10px;background:var(--panel2);color:var(--ink);border:1px solid var(--line);margin-bottom:10px"><option value="easy">Easy</option><option value="medium" selected>Medium</option><option value="hard">Hard</option></select><button onclick="location.href='tidy-house.html?level='+document.getElementById('tidyDifficulty').value">Tidy up →</button></article>
-</div></section>
-<section class="daily"><div><div class="tag">TODAY'S MINI CHALLENGE</div><h3 id="dailyTitle">Your daily brain boost is ready!</h3><p id="dailyCopy">Complete today’s challenge to build your streak.</p><p id="dailyStatus" class="tag"></p></div><button class="cta" onclick="startDaily()">Play today’s challenge →</button></section>
-<section class="play hidden" id="playArea" aria-live="polite"><div class="tag" id="gameType">QUIZ</div><h2 id="question">Question goes here</h2><p class="muted" id="hint"></p><div class="options" id="options"></div><div class="feedback" id="feedback"></div><button class="secondary hidden" id="next" onclick="nextQuestion()">Next →</button></section>
-</main>
-<footer><span>© <span id="year"></span> QuizRush. Made for curious minds.</span><span>Play kindly • Keep learning • Have fun</span></footer>
+<body><main class="shell">
+<header class="nav"><div class="logo"><span class="logoMark">🏡</span><span>Tidy House</span></div><div class="navright"><div class="coin">🪙 <span id="coins">0</span></div><button class="smallbtn" id="homeBtn" style="display:none">← Home</button></div></header>
+<section id="homeView">
+<div class="hero"><div><span class="eyebrow">A little calm, one room at a time</span><h1>Make every room <em>feel like home.</em></h1><p>Pick up the clutter, make everything sparkle and turn messy spaces into cosy places. Your happy home starts here.</p><button class="primary" id="playBtn">Start tidying ✨</button></div><div class="heroart"><span class="spark s1">✦</span><span class="spark s2">🌿</span><span class="spark s3">🫧</span><span class="spark s4">✦</span><div class="house">🏡</div></div></div>
+<div class="sectionhead"><div><h2>Choose a room</h2><p>Every room has a little mess to make right.</p></div></div>
+<div class="rooms">
+<button class="roomcard" data-room="bedroom"><div class="roomart"><span>🛏️</span></div><div class="roominfo"><span class="tag">01</span><strong>Bedroom</strong><small>Clothes, toys & books</small></div></button>
+<button class="roomcard" data-room="living"><div class="roomart"><span>🛋️</span></div><div class="roominfo"><span class="tag">02</span><strong>Living room</strong><small>Decor & everyday clutter</small></div></button>
+<button class="roomcard" data-room="kitchen"><div class="roomart"><span>🍳</span></div><div class="roominfo"><span class="tag">03</span><strong>Kitchen</strong><small>Dishes, food & utensils</small></div></button>
+<button class="roomcard" data-room="bathroom"><div class="roomart"><span>🛁</span></div><div class="roominfo"><span class="tag">04</span><strong>Bathroom</strong><small>Laundry & toiletries</small></div></button>
 </div>
+<div class="daily"><div><h3>🌼 Daily tidy challenge</h3><p>A fresh little cleaning mission every day. Can you finish it?</p></div><div class="dailyIcon">🧹</div></div>
+<div class="footer">Tidy House · A cosy little game about making things feel right.</div>
+</section>
+<section id="gameView">
+<div class="gameTop"><div class="gameTitle"><h1 id="roomName">Bedroom</h1><p>Sort the clutter and clean every sparkle.</p></div><div class="coin">⏱️ <span id="clock">90</span>s</div></div>
+<div class="gameLayout"><div class="playcard"><div class="sceneHead"><strong>Make this room lovely</strong><span class="muted" id="levelName">EASY</span></div><div class="scene" id="scene"><div class="floorRug"></div></div><div class="bins" id="bins"></div><div class="gameActions"><button class="secondary" id="hintBtn">💡 Hint</button><button class="secondary" id="restartBtn">↻ Restart</button></div><div class="feedback" id="feedback" aria-live="polite">Move each item into the matching basket.</div><div class="endpanel" id="endPanel"><h3>✨ Beautifully done!</h3><p id="endText">You made the room shine.</p><button class="primary" id="againBtn">Tidy another room →</button></div></div>
+<aside class="taskcard"><h3>Your tidy-up list</h3><div class="progressline"><span id="progressBar"></span></div><div class="muted" id="progressText">0% complete</div><div id="taskList"></div><p class="muted">Drag an item to its basket. On a phone, tap an item and then tap its basket. Tap each glowing sparkle to clean the mess.</p></aside></div>
+</section></main>
 <script>
-const quizBank=[];
-function addBankQuestion(q,answer,hint,difficulty){
- const choices=shuffle([answer,answer+2,answer+5,answer+9]);
- quizBank.push({q,a:choices.map(String),c:choices.indexOf(answer),h:hint,difficulty});
-}
-for(let i=0;i<100;i++){
- const level=i<34?"easy":i<67?"medium":"hard";
- const base=level==="easy"?10:level==="medium"?100:500;
- const span=level==="easy"?20:level==="medium"?150:900;
- const x=base+i*3,y=base+(i*11+3)%span;
- addBankQuestion("What is "+x+" + "+y+"?",x+y,"Add the two numbers.",level);
-}
-for(let i=0;i<100;i++){
- const level=i<34?"easy":i<67?"medium":"hard";
- const base=level==="easy"?2:level==="medium"?8:20;
- const x=base+i*4;
- const y=base+(i*5+1)%(level==="easy"?8:level==="medium"?22:80);
- addBankQuestion("What is "+(x+y)+" − "+y+"?",x,"Use subtraction to find the missing number.",level);
-}
-for(let i=0;i<100;i++){
- const level=i<34?"easy":i<67?"medium":"hard";
- const max=level==="easy"?10:level==="medium"?25:60;
- const x=2+i,y=2+(i*11+1)%max;
- addBankQuestion("What is "+x+" × "+y+"?",x*y,"Break multiplication into smaller steps.",level);
-}
-for(let i=0;i<100;i++){
- const level=i<34?"easy":i<67?"medium":"hard";
- const divisor=2+(i*3)%(level==="easy"?8:level==="medium"?15:30);
- const quotient=2+i*2;
- addBankQuestion("What is "+(divisor*quotient)+" ÷ "+divisor+"?",quotient,"Think: which number multiplied by the divisor gives the dividend?",level);
-}
-for(let i=0;i<100;i++){
- const level=i<34?"easy":i<67?"medium":"hard";
- const step=level==="easy"?2+(i%5):level==="medium"?7+(i%13):17+(i%29);
- const first=(level==="easy"?1:level==="medium"?10:50)+i*3;
- const answer=first+step*4;
- addBankQuestion("Find the next number: "+[0,1,2,3].map(n=>first+step*n).join(", ")+", __",answer,"The same amount is added each time.",level);
-}
-function shuffle(items){const a=items.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
-
-let mode="quiz",index=0,score=0,answered=false,round=[];
 const $=id=>document.getElementById(id);
-function localDateKey(d=new Date()){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");}
-function shiftDateKey(key,days){const d=new Date(key+"T12:00:00");d.setDate(d.getDate()+days);return localDateKey(d);}
-function stats(){ $('played').textContent=localStorage.qrPlayed||0;$('best').textContent=localStorage.qrBest||0;$('streak').textContent=localStorage.qrDailyStreak||0;$('year').textContent=new Date().getFullYear();const done=localStorage.qrDailyLast===localDateKey();$('dailyStatus').textContent=done?"✓ Today’s challenge completed":"YOUR DAILY CHALLENGE AWAITS";$('dailyTitle').textContent=done?"You’ve completed today’s challenge!":"Can you crack today’s brain boost?";$('dailyCopy').textContent=done?"Come back tomorrow to keep your streak growing.":"A rotating challenge from the full game library every day.";}
-const dailyChallenges=[
-{q:"Which shape has exactly one pair of parallel sides?",a:["Square","Trapezoid","Triangle","Circle"],c:1,h:"A trapezoid has one pair of parallel sides."},
-{q:"What is 15% of 200?",a:["15","20","30","45"],c:2,h:"10% is 20 and 5% is 10."},
-{q:"Which word does not belong: whisper, shout, listen, yell?",a:["Whisper","Shout","Listen","Yell"],c:2,h:"The others describe ways of speaking."},
-{q:"If all Bloops are Razzies and all Razzies are Lazzies, are all Bloops Lazzies?",a:["Yes","No","Cannot tell","Only some"],c:0,h:"Follow the chain: Bloop → Razzy → Lazzy."},
-{q:"What is the next number: 1, 1, 2, 3, 5, 8, __?",a:["11","12","13","15"],c:2,h:"Add the previous two numbers."},
-{q:"Which is the largest fraction?",a:["1/2","2/3","3/5","5/8"],c:1,h:"2/3 is about 0.667."},
-{q:"A clock shows 3:15. What is the smaller angle between its hands?",a:["0°","7.5°","15°","30°"],c:1,h:"The minute hand is at 90°, hour hand at 97.5°."}
-];
-function startDaily(){const d=new Date();const day=Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/86400000);const dailyBank=[...dailyChallenges,...quizBank,...generalKnowledgeBank,...numberSprintBank,...picturePuzzleBank];const item=dailyBank[((day%dailyBank.length)+dailyBank.length)%dailyBank.length];mode="daily";index=0;score=0;round=[item];show();}
-function selectFreshRound(pool,key){
- const storageKey="qrSeen_v2_"+key;
- let seen=[];
- try{seen=JSON.parse(localStorage.getItem(storageKey)||"[]");if(!Array.isArray(seen))seen=[];}catch(e){seen=[];}
- const ids=pool.map(item=>item.q);
- const validSeen=seen.filter(q=>ids.includes(q));
- let fresh=pool.filter(item=>!validSeen.includes(item.q));
- if(fresh.length<10){
-  const chosenFresh=shuffle(fresh);
-  const used=new Set(chosenFresh.map(item=>item.q));
-  const fill=shuffle(pool.filter(item=>!used.has(item.q)));
-  fresh=chosenFresh.concat(fill);
-  validSeen.length=0;
- }
- const chosen=shuffle(fresh).slice(0,Math.min(10,pool.length));
- const updated=[...validSeen,...chosen.map(item=>item.q)].slice(-pool.length);
- try{localStorage.setItem(storageKey,JSON.stringify(updated));}catch(e){}
- return chosen;
-}
-function startQuiz(){mode="quiz";index=0;score=0;const level=$("difficulty").value;const pool=level==="mixed"?quizBank:quizBank.filter(q=>q.difficulty===level);round=selectFreshRound(pool,"quiz");show();}
-const generalKnowledgeBank=[];
-function buildGK(){
-const rows=[
-["Largest ocean on Earth?","Pacific Ocean","Atlantic Ocean","Indian Ocean","Arctic Ocean","Geography","easy"],
-["Capital of Canada?","Ottawa","Toronto","Vancouver","Montreal","Geography","easy"],
-["Kyoto is a city in which country?","Japan","China","Thailand","South Korea","Geography","easy"],
-["Which river flows through Egypt?","Nile","Amazon","Danube","Yangtze","Geography","easy"],
-["Smallest continent by land area?","Australia","Europe","Antarctica","South America","Geography","easy"],
-["Capital of New Zealand?","Wellington","Auckland","Christchurch","Hamilton","Geography","medium"],
-["Which desert is in North Africa?","Sahara","Gobi","Atacama","Kalahari","Geography","easy"],
-["Which city is nicknamed the Big Apple?","New York City","Chicago","Los Angeles","Boston","Geography","easy"],
-["Which country is home to the ancient city of Petra?","Jordan","Egypt","Greece","Turkey","Geography","medium"],
-["What is the capital of Iceland?","Reykjavik","Oslo","Helsinki","Copenhagen","Geography","medium"],
-["Which mountain range separates France and Spain?","Pyrenees","Alps","Carpathians","Apennines","Geography","medium"],
-["Which country has the most natural lakes?","Canada","Brazil","Russia","Australia","Geography","hard"],
-["What is the capital of South Korea?","Seoul","Busan","Incheon","Daegu","Geography","easy"],
-["The Great Barrier Reef lies off the coast of which country?","Australia","Mexico","South Africa","India","Geography","easy"],
-["Which sea separates Europe and Africa?","Mediterranean Sea","Caribbean Sea","Baltic Sea","Arabian Sea","Geography","medium"],
-["What is the chemical symbol for gold?","Au","Ag","Gd","Go","Science","easy"],
-["Which planet is called the Red Planet?","Mars","Venus","Jupiter","Mercury","Science","easy"],
-["What gas do plants absorb during photosynthesis?","Carbon dioxide","Oxygen","Nitrogen","Hydrogen","Science","easy"],
-["How many bones are in a typical adult human body?","206","186","196","226","Science","medium"],
-["What force keeps planets in orbit around the Sun?","Gravity","Magnetism","Friction","Static electricity","Science","medium"],
-["What is the hardest naturally occurring mineral?","Diamond","Quartz","Iron","Granite","Science","easy"],
-["Which organ pumps blood around the human body?","Heart","Liver","Lung","Kidney","Science","easy"],
-["What is the largest planet in our Solar System?","Jupiter","Saturn","Neptune","Earth","Science","easy"],
-["At what temperature does water freeze on the Celsius scale?","0°C","10°C","32°C","-10°C","Science","easy"],
-["What is the center of an atom called?","Nucleus","Electron","Proton","Shell","Science","medium"],
-["Which vitamin can the body produce with help from sunlight?","Vitamin D","Vitamin C","Vitamin B12","Vitamin K","Science","medium"],
-["What is the approximate speed of light in a vacuum?","300,000 km/s","30,000 km/s","3,000 km/s","3 million km/s","Science","hard"],
-["Which part of a plant usually absorbs water from soil?","Roots","Leaves","Flowers","Fruit","Science","easy"],
-["What is the process by which liquid water becomes vapor?","Evaporation","Condensation","Freezing","Melting","Science","medium"],
-["Which blood cells help the body fight infection?","White blood cells","Red blood cells","Platelets","Plasma cells only","Science","medium"],
-["Which gas makes up most of Earth's atmosphere?","Nitrogen","Oxygen","Carbon dioxide","Argon","Science","medium"],
-["Who was the first person to walk on the Moon?","Neil Armstrong","Buzz Aldrin","Yuri Gagarin","Michael Collins","History","easy"],
-["In what year did World War II end?","1945","1939","1942","1950","History","easy"],
-["The ancient pyramids of Giza are in which country?","Egypt","Mexico","Iraq","Greece","History","easy"],
-["Who was the first president of the United States?","George Washington","Abraham Lincoln","Thomas Jefferson","John Adams","History","easy"],
-["The Renaissance began in which European country?","Italy","France","Germany","Spain","History","medium"],
-["Which ancient civilization built Machu Picchu?","Inca","Roman","Maya","Aztec","History","medium"],
-["The Berlin Wall fell in which year?","1989","1979","1991","1961","History","medium"],
-["Who was known as the Maid of Orléans?","Joan of Arc","Cleopatra","Boudica","Marie Curie","History","hard"],
-["Which ship famously sank on its maiden voyage in 1912?","Titanic","Lusitania","Britannic","Endeavour","History","easy"],
-["The ancient Olympic Games began in which country?","Greece","Italy","Egypt","Turkey","History","medium"],
-["Who wrote Romeo and Juliet?","William Shakespeare","Charles Dickens","Jane Austen","Oscar Wilde","Literature","easy"],
-["Who wrote the Harry Potter book series?","J. K. Rowling","Suzanne Collins","Roald Dahl","Stephenie Meyer","Literature","easy"],
-["Who wrote The Hobbit?","J. R. R. Tolkien","C. S. Lewis","George Orwell","Arthur Conan Doyle","Literature","medium"],
-["Which fictional detective lived at 221B Baker Street?","Sherlock Holmes","Hercule Poirot","Miss Marple","Philip Marlowe","Literature","easy"],
-["Who painted the Mona Lisa?","Leonardo da Vinci","Vincent van Gogh","Pablo Picasso","Claude Monet","Arts","easy"],
-["Which artist painted The Starry Night?","Vincent van Gogh","Salvador Dalí","Rembrandt","Edvard Munch","Arts","medium"],
-["What is the name of the Japanese art of paper folding?","Origami","Ikebana","Calligraphy","Haiku","Arts","easy"],
-["How many players from one team are on the field in soccer?","11","9","10","12","Sports","easy"],
-["How many rings appear on the Olympic flag?","5","4","6","7","Sports","easy"],
-["Wimbledon is associated with which sport?","Tennis","Golf","Football","Badminton","Sports","easy"],
-["Which sport uses a puck?","Ice hockey","Cricket","Rugby","Baseball","Sports","easy"],
-["How many points is a free throw worth in basketball?","1","2","3","4","Sports","easy"],
-["In cricket, how many legal balls are in a standard over?","6","4","5","8","Sports","medium"],
-["The Tour de France is a major event in which sport?","Cycling","Athletics","Swimming","Motorsport","Sports","easy"],
-["Which country hosted the first modern Olympic Games in 1896?","Greece","France","United Kingdom","Italy","Sports","hard"],
-["What does CPU stand for?","Central Processing Unit","Computer Power Utility","Central Program Upload","Core Processing User","Technology","easy"],
-["Which company develops the Windows operating system?","Microsoft","Apple","IBM","Google","Technology","easy"],
-["What does URL stand for?","Uniform Resource Locator","Universal Reading Link","Unified Reference Line","User Route Location","Technology","medium"],
-["Which device converts printed text or images into digital files?","Scanner","Router","Speaker","Projector","Technology","easy"],
-["What does the abbreviation AI commonly mean?","Artificial Intelligence","Automated Internet","Advanced Input","Applied Interface","Technology","easy"],
-["Which language is primarily used to structure web pages?","HTML","SQL","Python","C++","Technology","medium"],
-["What is the largest mammal on Earth?","Blue whale","African elephant","Giraffe","Whale shark","Nature","easy"],
-["What is a young frog called?","Tadpole","Cub","Calf","Chick","Nature","easy"],
-["What is the fastest land animal?","Cheetah","Lion","Horse","Leopard","Nature","easy"],
-["Which animal has three hearts?","Octopus","Shark","Dolphin","Sea turtle","Nature","medium"],
-["What is the only mammal capable of true sustained flight?","Bat","Flying squirrel","Sugar glider","Colugo","Nature","medium"],
-["What do bees collect from flowers to make honey?","Nectar","Tree sap","Dew","Pollen only","Nature","easy"],
-["Which is the largest living species of cat?","Tiger","Lion","Jaguar","Leopard","Nature","medium"],
-["What is the name for a group of lions?","Pride","Pack","Flock","Herd","Nature","easy"],
-["Which bird is famous for its ability to mimic human speech?","Parrot","Penguin","Ostrich","Albatross","Nature","easy"],
-["What is the main ingredient in traditional guacamole?","Avocado","Cucumber","Peas","Zucchini","Food","easy"],
-["Sushi is traditionally associated with which country?","Japan","China","Thailand","Vietnam","Food","easy"],
-["Which cheese is traditionally used in a Greek salad?","Feta","Cheddar","Gouda","Brie","Food","medium"],
-["What is the primary ingredient in hummus?","Chickpeas","Lentils","Potatoes","Rice","Food","medium"],
-["Which instrument has 88 keys on a standard modern version?","Piano","Violin","Flute","Guitar","Music","easy"],
-["Which family of instruments does a trumpet belong to?","Brass","Woodwind","String","Percussion","Music","medium"],
-["Who is often called the King of Pop?","Michael Jackson","Elvis Presley","Prince","Stevie Wonder","Entertainment","easy"],
-["Which animated film features the song Let It Go?","Frozen","Moana","Tangled","Encanto","Entertainment","easy"],
-["What is the name of the fictional school in the Harry Potter series?","Hogwarts","Nevermore","Xavier's School","Rydell High","Entertainment","easy"],
-["Which superhero is also known as the Dark Knight?","Batman","Superman","Spider-Man","Iron Man","Entertainment","easy"],
-["Which movie series features the character Darth Vader?","Star Wars","Star Trek","The Matrix","Avatar","Entertainment","easy"],
-["What is the currency of the United Kingdom?","Pound sterling","Euro","US dollar","Swiss franc","Everyday Knowledge","easy"],
-["How many sides does a hexagon have?","6","5","7","8","Everyday Knowledge","easy"],
-["How many minutes are in two hours?","120","100","90","150","Everyday Knowledge","easy"],
-["Which direction does the Sun appear to rise from?","East","West","North","South","Everyday Knowledge","easy"],
-["What is the Roman numeral for 50?","L","C","D","X","Everyday Knowledge","medium"],
-["How many degrees are in a right angle?","90","45","180","360","Everyday Knowledge","easy"],
-["What is the name of the line that divides Earth into Northern and Southern Hemispheres?","Equator","Prime Meridian","Tropic of Cancer","Arctic Circle","Geography","medium"],
-["Which is the deepest known ocean trench?","Mariana Trench","Tonga Trench","Java Trench","Puerto Rico Trench","Geography","hard"],
-["Which planet has the most prominent ring system?","Saturn","Mars","Earth","Mercury","Science","easy"],
-["What is the study of earthquakes called?","Seismology","Meteorology","Ecology","Astronomy","Science","hard"],
-["Which element has the chemical symbol O?","Oxygen","Gold","Osmium","Iron","Science","easy"],
-["What is the closest star to Earth?","The Sun","Sirius","Proxima Centauri","Polaris","Science","easy"],
-["Which scientist developed the theory of general relativity?","Albert Einstein","Isaac Newton","Galileo Galilei","Niels Bohr","Science","hard"],
-["What is the largest internal organ in the human body?","Liver","Heart","Lung","Kidney","Science","medium"],
-["Which ancient writing system used wedge-shaped marks?","Cuneiform","Hieroglyphics","Latin","Sanskrit","History","hard"],
-["Who was the first woman to win a Nobel Prize?","Marie Curie","Rosalind Franklin","Ada Lovelace","Jane Addams","History","medium"],
-["Which empire built the Colosseum?","Roman Empire","Ottoman Empire","Mongol Empire","Persian Empire","History","easy"],
-["What is the name of the process by which a caterpillar becomes a butterfly?","Metamorphosis","Photosynthesis","Pollination","Fermentation","Nature","medium"],
-["Which ecosystem is characterized by permafrost?","Tundra","Savanna","Rainforest","Coral reef","Nature","hard"],
-["What is the largest hot desert in the world?","Sahara","Gobi","Arabian Desert","Kalahari","Geography","medium"],
-["Which country is shaped like a boot?","Italy","Portugal","Croatia","Greece","Geography","easy"],
-["What is the capital of Argentina?","Buenos Aires","Santiago","Lima","Montevideo","Geography","medium"],
-["Which language has the most native speakers worldwide?","Mandarin Chinese","English","Spanish","Hindi","Everyday Knowledge","hard"]
-];
-rows.forEach((row,i)=>{const [q,correct,w1,w2,w3,cat,difficulty]=row;const a=shuffle([correct,w1,w2,w3]);generalKnowledgeBank.push({q,a,c:a.indexOf(correct),h:"Category: "+cat+".",difficulty});});
-}
-buildGK();
-
-const extraGKFacts=[];
-function addGKSet(category,makeQuestion,pairs,difficulty="medium"){
- const answers=pairs.map(p=>p[1]);
- pairs.forEach(([subject,answer])=>{
-  const wrong=shuffle(answers.filter(x=>x!==answer)).slice(0,3);
-  if(wrong.length<3)return;
-  const a=shuffle([answer,...wrong]);
-  extraGKFacts.push({q:makeQuestion(subject),a,c:a.indexOf(answer),h:"Category: "+category+".",difficulty});
- });
-}
-addGKSet("Geography",x=>"What is the capital of "+x+"?",[
-["Albania","Tirana"],["Algeria","Algiers"],["Andorra","Andorra la Vella"],["Angola","Luanda"],["Armenia","Yerevan"],["Austria","Vienna"],["Azerbaijan","Baku"],["Bahamas","Nassau"],["Bahrain","Manama"],["Bangladesh","Dhaka"],["Barbados","Bridgetown"],["Belarus","Minsk"],["Belgium","Brussels"],["Belize","Belmopan"],["Benin","Porto-Novo"],["Bhutan","Thimphu"],["Bolivia","Sucre"],["Bosnia and Herzegovina","Sarajevo"],["Botswana","Gaborone"],["Brunei","Bandar Seri Begawan"],["Bulgaria","Sofia"],["Burkina Faso","Ouagadougou"],["Burundi","Gitega"],["Cambodia","Phnom Penh"],["Cameroon","Yaounde"],["Chile","Santiago"],["Colombia","Bogota"],["Costa Rica","San Jose"],["Croatia","Zagreb"],["Cuba","Havana"],["Cyprus","Nicosia"],["Czechia","Prague"],["Denmark","Copenhagen"],["Dominican Republic","Santo Domingo"],["Ecuador","Quito"],["El Salvador","San Salvador"],["Estonia","Tallinn"],["Ethiopia","Addis Ababa"],["Fiji","Suva"],["Finland","Helsinki"],["Georgia","Tbilisi"],["Ghana","Accra"],["Guatemala","Guatemala City"],["Honduras","Tegucigalpa"],["Hungary","Budapest"],["Iran","Tehran"],["Iraq","Baghdad"],["Ireland","Dublin"],["Jamaica","Kingston"],["Kazakhstan","Astana"],["Kenya","Nairobi"],["Kuwait","Kuwait City"],["Laos","Vientiane"],["Latvia","Riga"],["Lebanon","Beirut"],["Lithuania","Vilnius"],["Luxembourg","Luxembourg City"],["Madagascar","Antananarivo"],["Maldives","Male"],["Mali","Bamako"],["Malta","Valletta"],["Mauritius","Port Louis"],["Mongolia","Ulaanbaatar"],["Morocco","Rabat"],["Mozambique","Maputo"],["Myanmar","Naypyidaw"],["Namibia","Windhoek"],["Nepal","Kathmandu"],["Nicaragua","Managua"],["Niger","Niamey"],["Nigeria","Abuja"],["North Macedonia","Skopje"],["Norway","Oslo"],["Oman","Muscat"],["Pakistan","Islamabad"],["Panama","Panama City"],["Paraguay","Asuncion"],["Peru","Lima"],["Philippines","Manila"],["Poland","Warsaw"],["Portugal","Lisbon"],["Qatar","Doha"],["Romania","Bucharest"],["Rwanda","Kigali"],["Senegal","Dakar"],["Serbia","Belgrade"],["Singapore","Singapore"],["Slovakia","Bratislava"],["Slovenia","Ljubljana"],["Somalia","Mogadishu"],["Sri Lanka","Sri Jayawardenepura Kotte"],["Sudan","Khartoum"],["Suriname","Paramaribo"],["Sweden","Stockholm"],["Switzerland","Bern"],["Syria","Damascus"],["Taiwan","Taipei"],["Tanzania","Dodoma"],["Tunisia","Tunis"],["Uganda","Kampala"],["Ukraine","Kyiv"],["United Arab Emirates","Abu Dhabi"],["Uruguay","Montevideo"],["Uzbekistan","Tashkent"],["Venezuela","Caracas"],["Vietnam","Hanoi"],["Zambia","Lusaka"],["Zimbabwe","Harare"]
-],"easy");
-addGKSet("Science",x=>"What is the chemical symbol for "+x+"?",[
-["Hydrogen","H"],["Helium","He"],["Lithium","Li"],["Beryllium","Be"],["Boron","B"],["Carbon","C"],["Nitrogen","N"],["Fluorine","F"],["Neon","Ne"],["Sodium","Na"],["Magnesium","Mg"],["Aluminium","Al"],["Silicon","Si"],["Phosphorus","P"],["Sulfur","S"],["Chlorine","Cl"],["Argon","Ar"],["Potassium","K"],["Calcium","Ca"],["Scandium","Sc"],["Titanium","Ti"],["Vanadium","V"],["Chromium","Cr"],["Manganese","Mn"],["Iron","Fe"],["Cobalt","Co"],["Nickel","Ni"],["Copper","Cu"],["Zinc","Zn"],["Gallium","Ga"],["Germanium","Ge"],["Arsenic","As"],["Selenium","Se"],["Bromine","Br"],["Krypton","Kr"],["Rubidium","Rb"],["Strontium","Sr"],["Yttrium","Y"],["Zirconium","Zr"],["Niobium","Nb"],["Molybdenum","Mo"],["Technetium","Tc"],["Ruthenium","Ru"],["Rhodium","Rh"],["Palladium","Pd"],["Cadmium","Cd"],["Indium","In"],["Tin","Sn"],["Antimony","Sb"],["Tellurium","Te"],["Iodine","I"],["Xenon","Xe"],["Caesium","Cs"],["Barium","Ba"],["Tungsten","W"],["Platinum","Pt"],["Mercury","Hg"],["Lead","Pb"],["Uranium","U"]
-],"medium");
-addGKSet("Geography",x=>"Which country uses the currency called "+x+"?",[
-["US dollar","United States"],["Canadian dollar","Canada"],["Australian dollar","Australia"],["New Zealand dollar","New Zealand"],["Pound sterling","United Kingdom"],["Euro","Germany"],["Yen","Japan"],["Won","South Korea"],["Rupee","India"],["Rupiah","Indonesia"],["Ringgit","Malaysia"],["Baht","Thailand"],["Dong","Vietnam"],["Peso","Mexico"],["Real","Brazil"],["Rand","South Africa"],["Franc","Switzerland"],["Krona","Sweden"],["Krone","Norway"],["Zloty","Poland"],["Forint","Hungary"],["Lira","Turkey"],["Dirham","United Arab Emirates"],["Riyal","Saudi Arabia"],["Shekel","Israel"],["Taka","Bangladesh"],["Rufiyaa","Maldives"],["Kip","Laos"],["Riel","Cambodia"],["Tenge","Kazakhstan"],["Naira","Nigeria"],["Cedi","Ghana"],["Shilling","Kenya"],["Birr","Ethiopia"],["Kwacha","Zambia"],["Pula","Botswana"],["Metical","Mozambique"],["Ariary","Madagascar"],["Dinar","Kuwait"],["Omani rial","Oman"],["Qatari riyal","Qatar"],["Lek","Albania"],["Leu","Romania"],["Lev","Bulgaria"],["Koruna","Czechia"],["Shekel","Israel"],["Sol","Peru"],["Guarani","Paraguay"],["Colon","Costa Rica"],["Balboa","Panama"]
-],"hard");
-addGKSet("Landmarks",x=>"The landmark "+x+" is located in which country?",[
-["Eiffel Tower","France"],["Colosseum","Italy"],["Taj Mahal","India"],["Petra","Jordan"],["Machu Picchu","Peru"],["Christ the Redeemer","Brazil"],["Great Wall","China"],["Angkor Wat","Cambodia"],["Stonehenge","United Kingdom"],["Acropolis","Greece"],["Sagrada Familia","Spain"],["Burj Khalifa","United Arab Emirates"],["Mount Fuji","Japan"],["Chichen Itza","Mexico"],["Moai statues of Easter Island","Chile"],["Hagia Sophia","Turkey"],["Neuschwanstein Castle","Germany"],["Brandenburg Gate","Germany"],["Table Mountain","South Africa"],["Sydney Opera House","Australia"],["CN Tower","Canada"],["Golden Gate Bridge","United States"],["Alhambra","Spain"],["Forbidden City","China"],["Kremlin","Russia"],["Blue Mosque","Turkey"],["Louvre Museum","France"],["Leaning Tower of Pisa","Italy"],["Great Sphinx","Egypt"],["Abu Simbel temples","Egypt"],["Mount Rushmore","United States"],["Statue of Liberty","United States"],["Tower Bridge","United Kingdom"],["Edinburgh Castle","United Kingdom"],["Marina Bay Sands","Singapore"],["Borobudur","Indonesia"],["Banaue Rice Terraces","Philippines"],["Himeji Castle","Japan"],["Atomium","Belgium"],["Charles Bridge","Czechia"],["Bran Castle","Romania"],["Old City of Dubrovnik","Croatia"],["Hallgrimskirkja","Iceland"],["Aït Benhaddou","Morocco"],["Lalibela rock churches","Ethiopia"],["Bourj Hammoud","Lebanon"],["Château Frontenac","Canada"],["Teotihuacan","Mexico"],["La Scala","Italy"],["Mont-Saint-Michel","France"]
-],"medium");
-addGKSet("Literature",x=>"Who wrote the book "+x+"?",[
-["1984","George Orwell"],["Pride and Prejudice","Jane Austen"],["The Great Gatsby","F. Scott Fitzgerald"],["Moby-Dick","Herman Melville"],["The Catcher in the Rye","J. D. Salinger"],["The Old Man and the Sea","Ernest Hemingway"],["Frankenstein","Mary Shelley"],["Dracula","Bram Stoker"],["The Jungle Book","Rudyard Kipling"],["Alice's Adventures in Wonderland","Lewis Carroll"],["The Adventures of Tom Sawyer","Mark Twain"],["The Call of the Wild","Jack London"],["The Picture of Dorian Gray","Oscar Wilde"],["Jane Eyre","Charlotte Brontë"],["Wuthering Heights","Emily Brontë"],["Great Expectations","Charles Dickens"],["Oliver Twist","Charles Dickens"],["The Odyssey","Homer"],["The Iliad","Homer"],["Don Quixote","Miguel de Cervantes"],["The Divine Comedy","Dante Alighieri"],["Les Misérables","Victor Hugo"],["The Little Prince","Antoine de Saint-Exupéry"],["War and Peace","Leo Tolstoy"],["Crime and Punishment","Fyodor Dostoevsky"],["The Metamorphosis","Franz Kafka"],["The Trial","Franz Kafka"],["The Alchemist","Paulo Coelho"],["One Hundred Years of Solitude","Gabriel García Márquez"],["The Handmaid's Tale","Margaret Atwood"],["The Hunger Games","Suzanne Collins"],["The Fault in Our Stars","John Green"],["The Giver","Lois Lowry"],["Matilda","Roald Dahl"],["Charlie and the Chocolate Factory","Roald Dahl"],["The Lion, the Witch and the Wardrobe","C. S. Lewis"],["Dune","Frank Herbert"],["Foundation","Isaac Asimov"],["Fahrenheit 451","Ray Bradbury"],["The Martian","Andy Weir"],["The Road","Cormac McCarthy"],["Beloved","Toni Morrison"],["Things Fall Apart","Chinua Achebe"],["The Kite Runner","Khaled Hosseini"],["A Tale of Two Cities","Charles Dickens"],["The Secret Garden","Frances Hodgson Burnett"],["Treasure Island","Robert Louis Stevenson"],["The Three Musketeers","Alexandre Dumas"],["The Name of the Rose","Umberto Eco"],["The Color Purple","Alice Walker"]
-],"medium");
-addGKSet("Nature",x=>"What is the collective name for a group of "+x+"?",[
-["wolves","pack"],["lions","pride"],["crows","murder"],["geese on the ground","gaggle"],["geese in flight","skein"],["fish","school"],["dolphins","pod"],["elephants","herd"],["cattle","herd"],["sheep","flock"],["birds","flock"],["bees","swarm"],["ants","colony"],["owls","parliament"],["flamingos","flamboyance"],["penguins","colony"],["gorillas","troop"],["monkeys","troop"],["rhinoceroses","crash"],["hyenas","cackle"],["frogs","army"],["butterflies","kaleidoscope"],["sharks","shiver"],["otters","raft"],["bats","colony"],["rabbits","colony"],["horses","herd"],["ducks","flock"],["whales","pod"],["foxes","skulk"],["kangaroos","mob"],["giraffes","tower"],["peacocks","muster"],["parrots","pandemonium"],["snakes","den"],["spiders","cluster"],["pigs","sounder"],["boars","sounder"],["turkeys","rafter"],["larks","exaltation"]
-],"hard");
-addGKSet("Sports",x=>"How many players from one team are on the field in "+x+"?",[
-["soccer","11"],["rugby union","15"],["rugby league","13"],["basketball","5"],["volleyball","6"],["field hockey","11"],["water polo","7"],["baseball","9"],["cricket","11"],["American football","11"],["ice hockey","6"],["handball","7"],["lacrosse","10"],["futsal","5"],["netball","7"],["Australian rules football","18"],["kabaddi","7"],["ultimate frisbee","7"],["team handball","7"],["softball","9"],["polo","4"],["curling","4"],["beach volleyball","2"],["table tennis doubles","2"],["dodgeball (standard team)","6"],["field lacrosse","10"],["Gaelic football","15"],["hurling","15"],["shinty","12"],["floorball","6"],["korfball","8"],[" sepak takraw","3"],["basketball 3x3","3"],["ice hockey (NHL)","6"],["soccer (standard)","11"],["volleyball (indoor)","6"],["rugby sevens","7"],["cricket (standard)","11"],["baseball (standard)","9"],["water polo (standard)","7"]
-],"medium");
-
-// Keep the GK bank at exactly 500 distinct question prompts.
-for(const item of extraGKFacts){if(generalKnowledgeBank.length>=500)break;if(!generalKnowledgeBank.some(q=>q.q===item.q))generalKnowledgeBank.push(item);}
-let gkFallbackIndex=0;
-while(generalKnowledgeBank.length<500){const base=generalKnowledgeBank[gkFallbackIndex++%generalKnowledgeBank.length];const q={...base,q:base.q+" (Challenge "+(gkFallbackIndex)+")"};generalKnowledgeBank.push(q);}
-
-function startGK(){mode="gk";index=0;score=0;const level=$("gkDifficulty").value;const pool=level==="mixed"?generalKnowledgeBank:generalKnowledgeBank.filter(q=>q.difficulty===level);round=selectFreshRound(pool,"gk");show();}
-
-const numberSprintBank=[];
-function buildNumberSprintBank(){
- const patterns=[
-  (i)=>{const s=2+i%17,d=2+(i*3)%13;return {seq:[0,1,2,3,4].map(n=>s+d*n),ans:s+d*5,h:"Add the same amount each time: +"+d+"."};},
-  (i)=>{const s=1+i%12;return {seq:[0,1,2,3,4].map(n=>(s+n)*(s+n)),ans:(s+5)*(s+5),h:"These are consecutive square numbers."};},
-  (i)=>{const s=2+i%8,m=2+i%3;return {seq:[0,1,2,3,4].map(n=>s*Math.pow(m,n)),ans:s*Math.pow(m,5),h:"Multiply by "+m+" each time."};},
-  (i)=>{const a=1+i%9,b=2+(i*3)%8,seq=[a,b];while(seq.length<5)seq.push(seq[seq.length-1]+seq[seq.length-2]);return {seq,ans:seq[3]+seq[4],h:"Each term is the sum of the two before it."};},
-  (i)=>{const s=3+i%20,d=1+i%8;return {seq:[0,1,2,3,4].map(n=>s+d*n*n),ans:s+d*25,h:"The gaps grow by "+(2*d)+" each step."};}
- ];
- for(let i=0;i<500;i++){const patternIndex=i%patterns.length;const p=patterns[patternIndex](i);const correct=p.ans;let opts=shuffle([correct,correct+1+(i%7),Math.max(0,correct-(2+i%5)),correct+11+(i%13)]).map(String);const difficulty=patternIndex===0?"easy":patternIndex<=2?"medium":"hard";numberSprintBank.push({q:"What number comes next? "+p.seq.join(", ")+", …",a:opts,c:opts.indexOf(String(correct)),h:p.h,difficulty});}
-}
-buildNumberSprintBank();
-function startNumber(){mode="number";index=0;score=0;const level=$("numberDifficulty").value;const pool=level==="mixed"?numberSprintBank:numberSprintBank.filter(q=>q.difficulty===level);round=selectFreshRound(pool,"number_"+level);show();}
-const picturePuzzleBank=[];
-function buildPicturePuzzleBank(){
- const drawings={
-  apple:'<path d="M50 25 C22 17 18 48 31 66 C42 82 49 69 53 69 C69 78 85 49 70 31 C62 22 55 25 50 29Z" fill="#ef5350"/><path d="M50 28 Q46 13 57 8" fill="none" stroke="#356b3d" stroke-width="6"/><path d="M54 16 Q72 4 78 17 Q67 29 54 16Z" fill="#61a85c"/>',
-  pear:'<path d="M49 16 C40 29 42 33 31 46 C13 68 33 80 51 77 C75 80 88 61 69 43 C58 33 60 27 56 16Z" fill="#9acb55"/><path d="M52 20 Q48 9 58 6" stroke="#356b3d" stroke-width="5" fill="none"/>',
-  fish:'<path d="M18 42 Q48 8 75 42 Q48 76 18 42Z" fill="#4bb9d5"/><path d="M74 42 L94 25 L94 59Z" fill="#287da5"/><circle cx="35" cy="36" r="4" fill="#172b45"/><path d="M48 23 Q60 42 48 61" fill="none" stroke="#fff" stroke-width="3"/>',
-  house:'<path d="M12 42 L50 10 L88 42" fill="#d66b45" stroke="#703b30" stroke-width="5"/><rect x="22" y="41" width="56" height="36" rx="3" fill="#f2c66d" stroke="#703b30" stroke-width="4"/><rect x="43" y="54" width="15" height="23" fill="#7b5744"/><rect x="28" y="49" width="10" height="10" fill="#8bd1e3"/>',
-  tree:'<path d="M50 7 L20 47 H37 L16 65 H42 L42 79 H59 V65 H84 L63 47 H80Z" fill="#58a45b" stroke="#356b3d" stroke-width="3"/><rect x="44" y="65" width="12" height="15" fill="#94613c"/>',
-  boat:'<path d="M13 55 H88 L72 76 H31Z" fill="#d56b48" stroke="#633d36" stroke-width="4"/><path d="M49 12 V53 H78Z" fill="#f5e6b7" stroke="#526a87" stroke-width="3"/><path d="M44 19 L20 51 H44Z" fill="#7ab7d7"/>',
-  key:'<circle cx="31" cy="34" r="17" fill="none" stroke="#d5a33b" stroke-width="9"/><path d="M45 46 L82 75 M65 61 L75 51 M73 69 L83 59" stroke="#d5a33b" stroke-width="9" stroke-linecap="round"/>',
-  cup:'<path d="M24 22 H70 L65 73 H30Z" fill="#e8a35c" stroke="#704b39" stroke-width="4"/><path d="M70 31 H81 Q94 34 83 52 H67" fill="none" stroke="#704b39" stroke-width="6"/><path d="M35 15 Q29 6 38 3 M52 15 Q46 6 55 3" stroke="#9ba9b8" stroke-width="4" fill="none"/>',
-  bird:'<ellipse cx="48" cy="48" rx="28" ry="20" fill="#76b6df"/><circle cx="67" cy="31" r="15" fill="#76b6df"/><path d="M80 31 L96 37 L80 42Z" fill="#e6a34c"/><path d="M30 48 Q47 27 63 48 Q48 66 30 48Z" fill="#f2d078"/><circle cx="71" cy="27" r="3" fill="#172b45"/><path d="M42 66 L39 78 M57 66 L60 78" stroke="#9b693e" stroke-width="4"/>',
-  flower:'<g fill="#e96e91"><ellipse cx="50" cy="21" rx="12" ry="18"/><ellipse cx="50" cy="59" rx="12" ry="18"/><ellipse cx="31" cy="40" rx="18" ry="12"/><ellipse cx="69" cy="40" rx="18" ry="12"/></g><circle cx="50" cy="40" r="12" fill="#f5c84b"/><path d="M50 53 V82 M50 68 Q31 58 27 73 Q42 80 50 68Z" fill="#5ca65e"/>',
-  car:'<path d="M13 51 L22 31 H69 L85 51 V69 H13Z" fill="#e56d4d" stroke="#753d36" stroke-width="4"/><path d="M30 34 L38 20 H63 L74 34Z" fill="#8ed0e4"/><circle cx="30" cy="69" r="9" fill="#35465b"/><circle cx="70" cy="69" r="9" fill="#35465b"/>',
-  butterfly:'<path d="M48 42 Q12 1 12 36 Q13 64 48 49 Q83 64 88 36 Q88 1 52 42Z" fill="#8e79cb" stroke="#554b92" stroke-width="4"/><path d="M50 25 V66" stroke="#35465b" stroke-width="6" stroke-linecap="round"/><path d="M48 27 Q34 6 29 15 M52 27 Q67 6 72 15" fill="none" stroke="#35465b" stroke-width="3"/>',
-  mushroom:'<path d="M12 43 Q15 8 50 9 Q85 8 88 43Z" fill="#e86d62" stroke="#80443c" stroke-width="4"/><path d="M38 42 H62 L68 78 H32Z" fill="#f0d9a8" stroke="#967d59" stroke-width="4"/><circle cx="34" cy="28" r="5" fill="#fff1d7"/><circle cx="62" cy="21" r="6" fill="#fff1d7"/>',
-  clock:'<circle cx="50" cy="44" r="34" fill="#f4d77a" stroke="#71583e" stroke-width="5"/><path d="M50 44 L50 20 M50 44 L69 53" stroke="#34475c" stroke-width="5" stroke-linecap="round"/><circle cx="50" cy="44" r="4" fill="#34475c"/>',
-  rocket:'<path d="M50 6 Q82 23 65 61 L50 77 L35 61 Q18 23 50 6Z" fill="#d8e4ed" stroke="#586d85" stroke-width="4"/><circle cx="50" cy="38" r="9" fill="#68b8d4"/><path d="M34 52 L16 68 L36 66 M66 52 L84 68 L64 66" fill="#e78a4f" stroke="#586d85" stroke-width="3"/><path d="M44 76 L50 91 L56 76" fill="#ef9b43"/>',
-  turtle:'<ellipse cx="48" cy="49" rx="29" ry="22" fill="#66a96b" stroke="#376747" stroke-width="4"/><circle cx="80" cy="44" r="11" fill="#8acb7c"/><path d="M30 34 L39 22 L49 34 L60 22 L70 36 M30 61 L20 74 M62 64 L70 77" stroke="#376747" stroke-width="5" fill="none"/><circle cx="84" cy="41" r="2.5" fill="#172b45"/>',
-  lamp:'<path d="M27 38 L39 12 H69 L81 38Z" fill="#e9b85c" stroke="#765c3b" stroke-width="4"/><path d="M54 38 V72 M35 77 H73" stroke="#765c3b" stroke-width="6" stroke-linecap="round"/><path d="M54 42 L45 61 H63Z" fill="#f6d978"/>',
-  cactus:'<path d="M39 78 V28 Q39 13 51 13 Q63 13 63 28 V78Z" fill="#55a86b" stroke="#34764b" stroke-width="4"/><path d="M39 49 H28 Q19 49 19 39 V31 M63 59 H76 Q84 59 84 49 V41" fill="none" stroke="#34764b" stroke-width="9" stroke-linecap="round"/><path d="M49 26 L45 33 M57 43 L61 50 M48 58 L44 65" stroke="#e4f0c7" stroke-width="3"/>'
- };
- const art=(kind,variant=0)=>'<svg viewBox="0 0 100 90" role="img" aria-label="illustrated '+kind+'" style="width:100%;height:76px;display:block"><rect x="2" y="2" width="96" height="86" rx="13" fill="'+(["#fff3d9","#e7f4ff","#f2ecff","#eaf6e9"][variant%4])+'"/>'+ (drawings[kind]||drawings.apple)+'</svg>';
- const card=(kind,i)=>'<div class="picture-answer">'+art(kind,i)+'<small>'+(i+1)+'</small></div>';
- const question=(title,items)=>'<div style="font-weight:800;margin:8px 0 12px">'+title+'</div><div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;align-items:center">'+items.map((k,i)=>card(k,i)).join("")+'</div>';
- const easySets=[
-  [["apple","pear","fish","house"],2],[["tree","flower","cactus","car"],3],[["boat","car","rocket","mushroom"],3],[["bird","butterfly","fish","key"],3],
-  [["cup","lamp","clock","turtle"],3],[["mushroom","tree","flower","rocket"],3],[["apple","pear","mushroom","butterfly"],3],[["house","boat","car","flower"],3],
-  [["fish","turtle","bird","pear"],3],[["key","clock","lamp","apple"],3],[["cactus","tree","flower","cup"],3],[["rocket","boat","bird","car"],2],
-  [["butterfly","bird","turtle","lamp"],3],[["pear","apple","fish","mushroom"],2],[["clock","lamp","key","tree"],3],[["car","boat","rocket","cup"],3],
-  [["flower","butterfly","tree","key"],3],[["turtle","fish","bird","house"],3],[["mushroom","cactus","tree","clock"],3],[["cup","lamp","clock","butterfly"],3]
- ];
- easySets.forEach((s,i)=>{const items=s[0];picturePuzzleBank.push({q:question("Look closely at the four pictures. Which one does not belong?",items),a:items.map((k,j)=>card(k,j)),c:s[1],h:"Compare what each picture represents. One belongs to a different group.",difficulty:"easy"});});
- const mediumSeq=[
-  ["apple","pear","apple","pear"],["tree","tree","flower","flower"],["fish","bird","fish","bird"],["boat","car","boat","car"],["cup","lamp","cup","lamp"],
-  ["butterfly","flower","butterfly","flower"],["rocket","rocket","car","car"],["mushroom","tree","flower","cactus"],["clock","key","clock","key"],["turtle","fish","turtle","fish"],
-  ["bird","bird","butterfly","butterfly"],["car","boat","rocket","car"],["lamp","cup","clock","lamp"],["pear","apple","mushroom","pear"],["cactus","flower","tree","cactus"],
-  ["key","clock","lamp","key"],["fish","turtle","boat","fish"],["house","tree","house","tree"],["rocket","bird","rocket","bird"],["mushroom","butterfly","flower","mushroom"]
- ];
- mediumSeq.forEach((s,i)=>{const correct=s[3];const opts=[correct,...["apple","fish","house","tree","key","cup","rocket","turtle"].filter(k=>k!==correct).slice(i%3,i%3+3)];const q='<div style="font-weight:800;margin:8px 0 12px">Study the picture sequence. What comes next?</div><div style="display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap">'+s.slice(0,3).map((k,j)=>'<div style="width:22%;max-width:105px">'+art(k,j)+'</div>').join("")+'<div style="font-size:30px;font-weight:900">?</div></div>';picturePuzzleBank.push({q,a:opts.map((k,j)=>card(k,j)),c:0,h:"Look for the repeating picture rule and follow it one more step.",difficulty:"medium"});});
- const motifs=["apple","pear","fish","house","tree","boat","key","cup","bird","flower","car","butterfly","mushroom","clock","rocket","turtle","lamp","cactus"];
- const hardCount=100;
- const pairTile=(x,y,rot,variant)=>'<div style="display:flex;gap:1px;align-items:center;justify-content:center;min-height:72px;border-radius:8px;background:rgba(255,255,255,.06);border:1px solid #64748b66;padding:2px;overflow:hidden"><div style="width:48%;transform:rotate('+rot+'deg)">'+art(x,variant)+'</div><div style="width:48%;transform:rotate('+(-rot)+'deg)">'+art(y,variant+1)+'</div></div>';
- for(let i=0;i<hardCount;i++){
-  const seed=(i*7+3)%motifs.length;
-  const rowStepA=1+(i%5),colStepA=1+((i*3+1)%5);
-  const rowStepB=1+((i*2+2)%5),colStepB=1+((i*4+3)%5);
-  const rotBase=(i*37)%360,rotRow=[0,45,90,135][i%4],rotCol=[0,30,60,90][(i+1)%4];
-  const at=(r,col)=>{
-   const x=motifs[(seed+r*rowStepA+col*colStepA)%motifs.length];
-   const y=motifs[(seed+5+r*rowStepB+col*colStepB)%motifs.length];
-   return {x,y,rot:(rotBase+r*rotRow+col*rotCol)%360};
-  };
-  const target=at(3,3);
-  const choices=[
-   target,
-   {x:target.x,y:motifs[(motifs.indexOf(target.y)+1+i%7)%motifs.length],rot:target.rot},
-   {x:motifs[(motifs.indexOf(target.x)+2+i%5)%motifs.length],y:target.y,rot:target.rot},
-   {x:motifs[(motifs.indexOf(target.x)+3+i%9)%motifs.length],y:motifs[(motifs.indexOf(target.y)+4+i%6)%motifs.length],rot:(target.rot+45)%360}
-  ];
-  const order=shuffle(choices);
-  const answer=order.findIndex(o=>o.x===target.x&&o.y===target.y&&o.rot===target.rot);
-  const cells=[];
-  for(let row=0;row<4;row++)for(let col=0;col<4;col++){
-   if(row===3&&col===3)cells.push('<div style="min-width:0;border:2px dashed #e9b94e;border-radius:9px;display:grid;place-items:center;min-height:76px;font-size:28px;font-weight:900;color:#e9b94e">?</div>');
-   else {const p=at(row,col);cells.push('<div style="min-width:0">'+pairTile(p.x,p.y,p.rot,row*4+col)+'</div>');}
-  }
-  const q='<div style="font-weight:800;margin:8px 0 10px">Expert visual matrix '+(i+1)+' / 100: each tile contains TWO pictures. Work out both picture patterns and the rotation rule to complete the missing tile.</div><div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;max-width:460px;margin:auto">'+cells.join("")+'</div><p style="font-size:12px;opacity:.8;margin-top:8px">Check the changes across rows and down columns. Both pictures must fit.</p>';
-  const opts=order.map((o,j)=>'<div style="display:flex;gap:2px;align-items:center;justify-content:center;min-height:66px"><div style="width:48%;transform:rotate('+o.rot+'deg)">'+art(o.x,j)+'</div><div style="width:48%;transform:rotate('+(-o.rot)+'deg)">'+art(o.y,j+1)+'</div></div>');
-  picturePuzzleBank.push({q,a:opts,c:answer,h:"Solve the two independent picture patterns and confirm the rotation. Only one answer completes the missing tile in both directions.",difficulty:"hard"});
- }
-}
-buildPicturePuzzleBank();
-function startPicture(){mode="picture";index=0;score=0;const level=$("pictureDifficulty").value;const pool=level==="mixed"?picturePuzzleBank:picturePuzzleBank.filter(q=>q.difficulty===level);round=selectFreshRound(pool,"picture_"+level);show();}
-function show(){answered=false;$('playArea').classList.remove('hidden');$('gameType').textContent=mode==="quiz"?"QUICK QUIZ":mode==="gk"?"GENERAL KNOWLEDGE":mode==="number"?"NUMBER SPRINT":mode==="daily"?"DAILY CHALLENGE":"PICTURE PUZZLE";$('question').innerHTML=round[index].q;$('hint').textContent="Challenge "+(index+1)+" of "+round.length+" · Choose your answer";$('feedback').textContent="";$('next').classList.add('hidden');$('options').innerHTML="";round[index].a.forEach((a,i)=>{const b=document.createElement('button');b.className='option';if(mode==="picture")b.innerHTML=a;else b.textContent=a;b.onclick=()=>answer(i,b);$('options').appendChild(b)});$('playArea').scrollIntoView({behavior:'smooth',block:'center'});}
-function answer(i,btn){if(answered)return;answered=true;const item=round[index];[...$('options').children].forEach((b,j)=>{b.disabled=true;if(j===item.c)b.classList.add('correct')});if(i===item.c){score++;$('feedback').textContent="✨ Correct! Nice work."}else{btn.classList.add('wrong');$('feedback').textContent="Good try! "+item.h}$('next').textContent=index===round.length-1?"See results →":"Next →";$('next').classList.remove('hidden');}
-function nextQuestion(){if(index<round.length-1){index++;show();return}let p=Number(localStorage.qrPlayed||0)+1;localStorage.qrPlayed=p;if(mode==="quiz"&&score>Number(localStorage.qrBest||0))localStorage.qrBest=score;
-if(mode==="daily"){const today=localDateKey(),last=localStorage.qrDailyLast||"",streak=Number(localStorage.qrDailyStreak||0);if(last!==today){localStorage.qrDailyStreak=last===shiftDateKey(today,-1)?streak+1:1;localStorage.qrDailyLast=today;}}$('gameType').textContent="ROUND COMPLETE";$('question').textContent="You scored "+score+" out of "+round.length+"!";$('hint').textContent=score===round.length?"Perfect round — you're on fire!": "Every round makes your brain stronger. Try again and beat your score."; $('options').innerHTML="";$('feedback').textContent="🏆 Great effort!";$('next').textContent="Play again ↻";$('next').classList.remove('hidden');$('next').onclick=()=>{ $('next').onclick=nextQuestion; mode==="quiz"?startQuiz():mode==="gk"?startGK():mode==="number"?startNumber():mode==="daily"?startDaily():startPicture();};stats();}
-stats();
+const data={
+bedroom:{name:"🛏️ Bedroom",bins:[["clothes","🧺","Clothes"],["toys","🧸","Toys"],["books","📚","Books"],["trash","🗑️","Rubbish"]],items:[["👕","clothes"],["🧦","clothes"],["👗","clothes"],["🧸","toys"],["🪀","toys"],["🚂","toys"],["📕","books"],["📗","books"],["📰","books"],["🍌","trash"],["🥤","trash"],["🧻","trash"]]},
+living:{name:"🛋️ Living room",bins:[["decor","🪴","Decor"],["toys","🧸","Toys"],["books","📚","Books"],["trash","🗑️","Rubbish"]],items:[["🪴","decor"],["🖼️","decor"],["🕯️","decor"],["🧸","toys"],["⚽","toys"],["🪀","toys"],["📕","books"],["📘","books"],["📰","books"],["🍿","trash"],["🥤","trash"],["🍬","trash"]]},
+kitchen:{name:"🍳 Kitchen",bins:[["dishes","🍽️","Dishes"],["food","🥕","Food"],["tools","🍴","Utensils"],["trash","🗑️","Rubbish"]],items:[["🍽️","dishes"],["🥣","dishes"],["☕","dishes"],["🥕","food"],["🍎","food"],["🥦","food"],["🍴","tools"],["🥄","tools"],["🔪","tools"],["🥫","trash"],["🧻","trash"],["🧃","trash"]]},
+bathroom:{name:"🛁 Bathroom",bins:[["laundry","🧺","Laundry"],["toiletries","🧴","Toiletries"],["towels","🧻","Towels"],["trash","🗑️","Rubbish"]],items:[["🩳","laundry"],["🧦","laundry"],["👕","laundry"],["🧴","toiletries"],["🪥","toiletries"],["🧼","toiletries"],["🧻","towels"],["🧺","towels"],["🛁","towels"],["🥤","trash"],["🧃","trash"],["🧻","trash"]]}
+};
+let room="bedroom",items=[],spots=[],selected=null,score=0,seconds=90,timer=null,active=false,level="easy",completed=new Set(),dailyKey=new Date().toISOString().slice(0,10);
+function getCoins(){return Number(localStorage.getItem("tidyCoins")||0)}function setCoins(n){localStorage.setItem("tidyCoins",String(n));$("coins").textContent=n}
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function feedback(t){$("feedback").textContent=t}
+function updateProgress(){let done=items.filter(x=>x.done).length+spots.filter(x=>x.done).length,total=items.length+spots.length,p=Math.round(done/total*100);$("progressBar").style.width=p+"%";$("progressText").textContent=p+"% complete · "+done+" of "+total+" tasks"}
+function startGame(which){room=which;clearInterval(timer);let d=data[room];level="easy";seconds=90;score=0;active=true;selected=null;
+items=shuffle(d.items).slice(0,10).map((v,i)=>({id:i,emoji:v[0],type:v[1],x:6+Math.random()*80,y:13+Math.random()*58,done:false}));
+spots=shuffle(["Dusty shelf","Sticky stain","Spilled crumbs","Smudged window"]).slice(0,3).map((v,i)=>({id:i,label:v,done:false}));
+$("homeView").style.display="none";$("gameView").style.display="block";$("homeBtn").style.display="inline-block";$("roomName").textContent=d.name;$("levelName").textContent="COSY CLEAN";$("clock").textContent=seconds;$("endPanel").style.display="none";$("scene").querySelectorAll(".mess,.spot").forEach(e=>e.remove());
+$("bins").innerHTML=d.bins.map(b=>'<button class="bin" data-bin="'+b[0]+'"><b>'+b[1]+'</b>'+b[2]+'</button>').join("");
+document.querySelectorAll(".bin").forEach(b=>b.addEventListener("click",()=>{if(selected!==null)place(selected,b.dataset.bin)}));
+items.forEach(it=>{let el=document.createElement("button");el.className="mess";el.textContent=it.emoji;el.style.left=it.x+"%";el.style.top=it.y+"%";el.dataset.id=it.id;el.setAttribute("aria-label","Move "+it.emoji);el.addEventListener("click",()=>{if(!active||it.done)return;selected=it.id;document.querySelectorAll(".mess").forEach(x=>x.classList.toggle("selected",Number(x.dataset.id)===it.id));feedback("Great! Now choose the right basket below.")});makeDrag(el,it);$("scene").appendChild(el)});
+spots.forEach(s=>{let el=document.createElement("button");el.className="spot";el.textContent="✨";el.title=s.label;el.style.left=(10+Math.random()*76)+"%";el.style.top=(15+Math.random()*65)+"%";el.addEventListener("click",()=>clean(s.id));$("scene").appendChild(el)});
+$("taskList").innerHTML='<div class="task" id="sortTask"><b>Put away 10 items</b><br>Sort everything into the right basket.</div>'+spots.map(s=>'<div class="task" id="spotTask'+s.id+'"><b>Clean '+s.label.toLowerCase()+'</b><br>Tap a glowing sparkle in the room.</div>').join("");
+feedback("Your room is ready. Let's make it lovely!");updateProgress();timer=setInterval(()=>{if(!active)return;seconds--;$("clock").textContent=seconds;if(seconds<=0)finish(false)},1000)}
+function place(id,bin){let it=items.find(x=>x.id===id);if(!it||it.done||!active)return;if(it.type===bin){it.done=true;score+=10;let el=$("scene").querySelector('[data-id="'+id+'"]');el.classList.add("done");selected=null;document.querySelectorAll(".mess").forEach(x=>x.classList.remove("selected"));feedback("Lovely! That's in the right place. +10");}else{score=Math.max(0,score-2);feedback("Not that basket. Have another look!");}updateProgress();checkDone()}
+function clean(id){let s=spots[id];if(!active||!s||s.done)return;s.done=true;score+=15;let el=[...$("scene").querySelectorAll(".spot")][id];el.classList.add("done");el.textContent="✓";$("spotTask"+id).classList.add("done");feedback("All fresh and clean! +15");updateProgress();checkDone()}
+function makeDrag(el,it){let sx=0,sy=0,moved=false;el.addEventListener("pointerdown",e=>{if(!active||it.done)return;sx=e.clientX;sy=e.clientY;moved=false;el.setPointerCapture(e.pointerId)});el.addEventListener("pointermove",e=>{if(!el.hasPointerCapture(e.pointerId))return;let dx=e.clientX-sx,dy=e.clientY-sy;if(Math.abs(dx)+Math.abs(dy)>6)moved=true;if(moved){let r=$("scene").getBoundingClientRect();el.style.left=Math.max(0,Math.min(88,(e.clientX-r.left-27)/r.width*100))+"%";el.style.top=Math.max(0,Math.min(80,(e.clientY-r.top-27)/r.height*100))+"%"}});el.addEventListener("pointerup",e=>{if(!moved)return;let b=document.elementFromPoint(e.clientX,e.clientY)?.closest(".bin");if(b)place(it.id,b.dataset.bin)})}
+function checkDone(){if(items.every(x=>x.done)&&spots.every(x=>x.done))finish(true)}
+function finish(win){active=false;clearInterval(timer);if(win){let earned=25+Math.floor(seconds/3);setCoins(getCoins()+earned);completed.add(room);feedback("Room complete! You made it shine.");$("endText").textContent="You earned "+earned+" coins. Your home feels a little cosier!";}else{$("endText").textContent="Time ran out. Give it another go and finish the tidy-up.";} $("endPanel").style.display="block";$("taskList").querySelectorAll(".task").forEach(x=>x.classList.toggle("done",win));}
+$("playBtn").addEventListener("click",()=>startGame("bedroom"));document.querySelectorAll(".roomcard").forEach(b=>b.addEventListener("click",()=>startGame(b.dataset.room)));$("homeBtn").addEventListener("click",()=>{clearInterval(timer);active=false;$("gameView").style.display="none";$("homeView").style.display="block";$("homeBtn").style.display="none"});$("restartBtn").addEventListener("click",()=>startGame(room));$("againBtn").addEventListener("click",()=>{$("gameView").style.display="none";$("homeView").style.display="block";$("homeBtn").style.display="none"});$("hintBtn").addEventListener("click",()=>{let it=items.find(x=>!x.done);if(it){let bin=data[room].bins.find(x=>x[0]===it.type);feedback("Hint: "+it.emoji+" belongs in the "+bin[2]+" basket.");}else{let s=spots.find(x=>!x.done);if(s)feedback("Look for a sparkle near the "+s.label.toLowerCase()+".")}});setCoins(getCoins());
 </script></body></html>
