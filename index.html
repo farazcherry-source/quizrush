@@ -19,7 +19,7 @@
 <article class="game"><div class="emoji">🧩</div><h3>Quick Quiz</h3><p>10 random questions from a 500-question bank. Choose your level!</p><label for="difficulty" style="display:block;color:var(--muted);font-size:13px;margin:8px 0 5px">Difficulty</label><select id="difficulty" style="width:100%;padding:10px;border-radius:10px;background:var(--panel2);color:var(--ink);border:1px solid var(--line);margin-bottom:10px"><option value="easy">Easy</option><option value="medium" selected>Medium</option><option value="hard">Hard</option><option value="mixed">Mixed levels</option></select><button onclick="startQuiz()">Play quiz →</button></article>
 <article class="game"><div class="emoji">🔢</div><h3>Number Sprint</h3><p>Solve 10 randomized number patterns from a 500-puzzle bank.</p><button onclick="startNumber()">Play now →</button></article>
 <article class="game"><div class="emoji">👀</div><h3>Picture Puzzle</h3><p>Solve 10 randomized visual challenges from a 500-puzzle bank.</p><button onclick="startPicture()">Solve puzzle →</button></article>
-<article class="game"><div class="emoji">🌎</div><h3>General Knowledge</h3><p>Geography, science, history, sports, nature and technology.</p><button onclick="startGK()">Play GK quiz →</button></article>
+<article class="game"><div class="emoji">🌎</div><h3>General Knowledge</h3><p>Explore geography, science, history, sports, culture and more.</p><label for="gkDifficulty" style="display:block;color:var(--muted);font-size:13px;margin:8px 0 5px">Difficulty</label><select id="gkDifficulty" style="width:100%;padding:10px;border-radius:10px;background:var(--panel2);color:var(--ink);border:1px solid var(--line);margin-bottom:10px"><option value="easy">Easy</option><option value="medium" selected>Medium</option><option value="hard">Hard</option><option value="mixed">Mixed levels</option></select><button onclick="startGK()">Play GK quiz →</button></article>
 </div></section>
 <section class="daily"><div><div class="tag">TODAY'S MINI CHALLENGE</div><h3 id="dailyTitle">Your daily brain boost is ready!</h3><p id="dailyCopy">Complete today’s challenge to build your streak.</p><p id="dailyStatus" class="tag"></p></div><button class="cta" onclick="startDaily()">Play today’s challenge →</button></section>
 <section class="play hidden" id="playArea" aria-live="polite"><div class="tag" id="gameType">QUIZ</div><h2 id="question">Question goes here</h2><p class="muted" id="hint"></p><div class="options" id="options"></div><div class="feedback" id="feedback"></div><button class="secondary hidden" id="next" onclick="nextQuestion()">Next →</button></section>
@@ -84,9 +84,118 @@ const dailyChallenges=[
 function startDaily(){const d=new Date();const day=Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/86400000);const dailyBank=[...dailyChallenges,...quizBank,...generalKnowledgeBank,...numberSprintBank,...picturePuzzleBank];const item=dailyBank[((day%dailyBank.length)+dailyBank.length)%dailyBank.length];mode="daily";index=0;score=0;round=[item];show();}
 function startQuiz(){mode="quiz";index=0;score=0;const level=$("difficulty").value;const pool=level==="mixed"?quizBank:quizBank.filter(q=>q.difficulty===level);round=shuffle(pool).slice(0,10);show();}
 const generalKnowledgeBank=[];
-function buildGK(){const rows=[["Largest ocean?","Pacific Ocean","Atlantic Ocean","Indian Ocean","Arctic Ocean","Geography"],["Capital of Canada?","Ottawa","Toronto","Vancouver","Montreal","Geography"],["Kyoto is a city in which country?","Japan","China","Thailand","South Korea","Geography"],["Which river flows through Egypt?","Nile","Amazon","Danube","Yangtze","Geography"],["Smallest continent by land area?","Australia","Europe","Antarctica","South America","Geography"],["Capital of New Zealand?","Wellington","Auckland","Christchurch","Hamilton","Geography"],["Which desert is in North Africa?","Sahara","Gobi","Atacama","Kalahari","Geography"],["What is the chemical symbol for gold?","Au","Ag","Gd","Go","Science"],["Which planet is called the Red Planet?","Mars","Venus","Jupiter","Mercury","Science"],["What gas do plants absorb?","Carbon dioxide","Oxygen","Nitrogen","Hydrogen","Science"],["How many bones are in a typical adult body?","206","186","196","226","Science"],["What force keeps planets in orbit?","Gravity","Magnetism","Friction","Static electricity","Science"],["What is the hardest natural substance?","Diamond","Quartz","Iron","Granite","Science"],["Which organ pumps blood?","Heart","Liver","Lung","Kidney","Science"],["Who first walked on the Moon?","Neil Armstrong","Buzz Aldrin","Yuri Gagarin","Michael Collins","History"],["In what year did World War II end?","1945","1939","1942","1950","History"],["Who wrote Romeo and Juliet?","William Shakespeare","Charles Dickens","Jane Austen","Oscar Wilde","Literature"],["Who painted the Mona Lisa?","Leonardo da Vinci","Van Gogh","Picasso","Claude Monet","Arts"],["How many players per team play soccer on the field?","11","9","10","12","Sports"],["How many rings are on the Olympic flag?","5","4","6","7","Sports"],["Wimbledon is associated with which sport?","Tennis","Golf","Football","Badminton","Sports"],["Which sport uses a puck?","Ice hockey","Cricket","Rugby","Baseball","Sports"],["What does CPU stand for?","Central Processing Unit","Computer Power Utility","Central Program Upload","Core Processing User","Technology"],["Which company makes Windows?","Microsoft","Apple","IBM","Google","Technology"],["What is the largest mammal?","Blue whale","African elephant","Giraffe","Whale shark","Nature"],["What is a baby frog called?","Tadpole","Cub","Calf","Chick","Nature"],["What is the fastest land animal?","Cheetah","Lion","Horse","Leopard","Nature"],["Which animal has three hearts?","Octopus","Shark","Dolphin","Sea turtle","Nature"],["Which city is nicknamed the Big Apple?","New York City","Chicago","Los Angeles","Boston","Geography"],["Which galaxy contains our Solar System?","Milky Way","Andromeda","Whirlpool","Sombrero","Science"]];rows.forEach(row=>{const [q,correct,w1,w2,w3,cat]=row;const a=shuffle([correct,w1,w2,w3]);generalKnowledgeBank.push({q,a,c:a.indexOf(correct),h:"Category: "+cat+". Correct answer: "+correct+"."});});}
+function buildGK(){
+const rows=[
+["Largest ocean on Earth?","Pacific Ocean","Atlantic Ocean","Indian Ocean","Arctic Ocean","Geography","easy"],
+["Capital of Canada?","Ottawa","Toronto","Vancouver","Montreal","Geography","easy"],
+["Kyoto is a city in which country?","Japan","China","Thailand","South Korea","Geography","easy"],
+["Which river flows through Egypt?","Nile","Amazon","Danube","Yangtze","Geography","easy"],
+["Smallest continent by land area?","Australia","Europe","Antarctica","South America","Geography","easy"],
+["Capital of New Zealand?","Wellington","Auckland","Christchurch","Hamilton","Geography","medium"],
+["Which desert is in North Africa?","Sahara","Gobi","Atacama","Kalahari","Geography","easy"],
+["Which city is nicknamed the Big Apple?","New York City","Chicago","Los Angeles","Boston","Geography","easy"],
+["Which country is home to the ancient city of Petra?","Jordan","Egypt","Greece","Turkey","Geography","medium"],
+["What is the capital of Iceland?","Reykjavik","Oslo","Helsinki","Copenhagen","Geography","medium"],
+["Which mountain range separates France and Spain?","Pyrenees","Alps","Carpathians","Apennines","Geography","medium"],
+["Which country has the most natural lakes?","Canada","Brazil","Russia","Australia","Geography","hard"],
+["What is the capital of South Korea?","Seoul","Busan","Incheon","Daegu","Geography","easy"],
+["The Great Barrier Reef lies off the coast of which country?","Australia","Mexico","South Africa","India","Geography","easy"],
+["Which sea separates Europe and Africa?","Mediterranean Sea","Caribbean Sea","Baltic Sea","Arabian Sea","Geography","medium"],
+["What is the chemical symbol for gold?","Au","Ag","Gd","Go","Science","easy"],
+["Which planet is called the Red Planet?","Mars","Venus","Jupiter","Mercury","Science","easy"],
+["What gas do plants absorb during photosynthesis?","Carbon dioxide","Oxygen","Nitrogen","Hydrogen","Science","easy"],
+["How many bones are in a typical adult human body?","206","186","196","226","Science","medium"],
+["What force keeps planets in orbit around the Sun?","Gravity","Magnetism","Friction","Static electricity","Science","medium"],
+["What is the hardest naturally occurring mineral?","Diamond","Quartz","Iron","Granite","Science","easy"],
+["Which organ pumps blood around the human body?","Heart","Liver","Lung","Kidney","Science","easy"],
+["What is the largest planet in our Solar System?","Jupiter","Saturn","Neptune","Earth","Science","easy"],
+["At what temperature does water freeze on the Celsius scale?","0°C","10°C","32°C","-10°C","Science","easy"],
+["What is the center of an atom called?","Nucleus","Electron","Proton","Shell","Science","medium"],
+["Which vitamin can the body produce with help from sunlight?","Vitamin D","Vitamin C","Vitamin B12","Vitamin K","Science","medium"],
+["What is the approximate speed of light in a vacuum?","300,000 km/s","30,000 km/s","3,000 km/s","3 million km/s","Science","hard"],
+["Which part of a plant usually absorbs water from soil?","Roots","Leaves","Flowers","Fruit","Science","easy"],
+["What is the process by which liquid water becomes vapor?","Evaporation","Condensation","Freezing","Melting","Science","medium"],
+["Which blood cells help the body fight infection?","White blood cells","Red blood cells","Platelets","Plasma cells only","Science","medium"],
+["Which gas makes up most of Earth's atmosphere?","Nitrogen","Oxygen","Carbon dioxide","Argon","Science","medium"],
+["Who was the first person to walk on the Moon?","Neil Armstrong","Buzz Aldrin","Yuri Gagarin","Michael Collins","History","easy"],
+["In what year did World War II end?","1945","1939","1942","1950","History","easy"],
+["The ancient pyramids of Giza are in which country?","Egypt","Mexico","Iraq","Greece","History","easy"],
+["Who was the first president of the United States?","George Washington","Abraham Lincoln","Thomas Jefferson","John Adams","History","easy"],
+["The Renaissance began in which European country?","Italy","France","Germany","Spain","History","medium"],
+["Which ancient civilization built Machu Picchu?","Inca","Roman","Maya","Aztec","History","medium"],
+["The Berlin Wall fell in which year?","1989","1979","1991","1961","History","medium"],
+["Who was known as the Maid of Orléans?","Joan of Arc","Cleopatra","Boudica","Marie Curie","History","hard"],
+["Which ship famously sank on its maiden voyage in 1912?","Titanic","Lusitania","Britannic","Endeavour","History","easy"],
+["The ancient Olympic Games began in which country?","Greece","Italy","Egypt","Turkey","History","medium"],
+["Who wrote Romeo and Juliet?","William Shakespeare","Charles Dickens","Jane Austen","Oscar Wilde","Literature","easy"],
+["Who wrote the Harry Potter book series?","J. K. Rowling","Suzanne Collins","Roald Dahl","Stephenie Meyer","Literature","easy"],
+["Who wrote The Hobbit?","J. R. R. Tolkien","C. S. Lewis","George Orwell","Arthur Conan Doyle","Literature","medium"],
+["Which fictional detective lived at 221B Baker Street?","Sherlock Holmes","Hercule Poirot","Miss Marple","Philip Marlowe","Literature","easy"],
+["Who painted the Mona Lisa?","Leonardo da Vinci","Vincent van Gogh","Pablo Picasso","Claude Monet","Arts","easy"],
+["Which artist painted The Starry Night?","Vincent van Gogh","Salvador Dalí","Rembrandt","Edvard Munch","Arts","medium"],
+["What is the name of the Japanese art of paper folding?","Origami","Ikebana","Calligraphy","Haiku","Arts","easy"],
+["How many players from one team are on the field in soccer?","11","9","10","12","Sports","easy"],
+["How many rings appear on the Olympic flag?","5","4","6","7","Sports","easy"],
+["Wimbledon is associated with which sport?","Tennis","Golf","Football","Badminton","Sports","easy"],
+["Which sport uses a puck?","Ice hockey","Cricket","Rugby","Baseball","Sports","easy"],
+["How many points is a free throw worth in basketball?","1","2","3","4","Sports","easy"],
+["In cricket, how many legal balls are in a standard over?","6","4","5","8","Sports","medium"],
+["The Tour de France is a major event in which sport?","Cycling","Athletics","Swimming","Motorsport","Sports","easy"],
+["Which country hosted the first modern Olympic Games in 1896?","Greece","France","United Kingdom","Italy","Sports","hard"],
+["What does CPU stand for?","Central Processing Unit","Computer Power Utility","Central Program Upload","Core Processing User","Technology","easy"],
+["Which company develops the Windows operating system?","Microsoft","Apple","IBM","Google","Technology","easy"],
+["What does URL stand for?","Uniform Resource Locator","Universal Reading Link","Unified Reference Line","User Route Location","Technology","medium"],
+["Which device converts printed text or images into digital files?","Scanner","Router","Speaker","Projector","Technology","easy"],
+["What does the abbreviation AI commonly mean?","Artificial Intelligence","Automated Internet","Advanced Input","Applied Interface","Technology","easy"],
+["Which language is primarily used to structure web pages?","HTML","SQL","Python","C++","Technology","medium"],
+["What is the largest mammal on Earth?","Blue whale","African elephant","Giraffe","Whale shark","Nature","easy"],
+["What is a young frog called?","Tadpole","Cub","Calf","Chick","Nature","easy"],
+["What is the fastest land animal?","Cheetah","Lion","Horse","Leopard","Nature","easy"],
+["Which animal has three hearts?","Octopus","Shark","Dolphin","Sea turtle","Nature","medium"],
+["What is the only mammal capable of true sustained flight?","Bat","Flying squirrel","Sugar glider","Colugo","Nature","medium"],
+["What do bees collect from flowers to make honey?","Nectar","Tree sap","Dew","Pollen only","Nature","easy"],
+["Which is the largest living species of cat?","Tiger","Lion","Jaguar","Leopard","Nature","medium"],
+["What is the name for a group of lions?","Pride","Pack","Flock","Herd","Nature","easy"],
+["Which bird is famous for its ability to mimic human speech?","Parrot","Penguin","Ostrich","Albatross","Nature","easy"],
+["What is the main ingredient in traditional guacamole?","Avocado","Cucumber","Peas","Zucchini","Food","easy"],
+["Sushi is traditionally associated with which country?","Japan","China","Thailand","Vietnam","Food","easy"],
+["Which cheese is traditionally used in a Greek salad?","Feta","Cheddar","Gouda","Brie","Food","medium"],
+["What is the primary ingredient in hummus?","Chickpeas","Lentils","Potatoes","Rice","Food","medium"],
+["Which instrument has 88 keys on a standard modern version?","Piano","Violin","Flute","Guitar","Music","easy"],
+["Which family of instruments does a trumpet belong to?","Brass","Woodwind","String","Percussion","Music","medium"],
+["Who is often called the King of Pop?","Michael Jackson","Elvis Presley","Prince","Stevie Wonder","Entertainment","easy"],
+["Which animated film features the song Let It Go?","Frozen","Moana","Tangled","Encanto","Entertainment","easy"],
+["What is the name of the fictional school in the Harry Potter series?","Hogwarts","Nevermore","Xavier's School","Rydell High","Entertainment","easy"],
+["Which superhero is also known as the Dark Knight?","Batman","Superman","Spider-Man","Iron Man","Entertainment","easy"],
+["Which movie series features the character Darth Vader?","Star Wars","Star Trek","The Matrix","Avatar","Entertainment","easy"],
+["What is the currency of the United Kingdom?","Pound sterling","Euro","US dollar","Swiss franc","Everyday Knowledge","easy"],
+["How many sides does a hexagon have?","6","5","7","8","Everyday Knowledge","easy"],
+["How many minutes are in two hours?","120","100","90","150","Everyday Knowledge","easy"],
+["Which direction does the Sun appear to rise from?","East","West","North","South","Everyday Knowledge","easy"],
+["What is the Roman numeral for 50?","L","C","D","X","Everyday Knowledge","medium"],
+["How many degrees are in a right angle?","90","45","180","360","Everyday Knowledge","easy"],
+["What is the name of the line that divides Earth into Northern and Southern Hemispheres?","Equator","Prime Meridian","Tropic of Cancer","Arctic Circle","Geography","medium"],
+["Which is the deepest known ocean trench?","Mariana Trench","Tonga Trench","Java Trench","Puerto Rico Trench","Geography","hard"],
+["Which planet has the most prominent ring system?","Saturn","Mars","Earth","Mercury","Science","easy"],
+["What is the study of earthquakes called?","Seismology","Meteorology","Ecology","Astronomy","Science","hard"],
+["Which element has the chemical symbol O?","Oxygen","Gold","Osmium","Iron","Science","easy"],
+["What is the closest star to Earth?","The Sun","Sirius","Proxima Centauri","Polaris","Science","easy"],
+["Which scientist developed the theory of general relativity?","Albert Einstein","Isaac Newton","Galileo Galilei","Niels Bohr","Science","hard"],
+["What is the largest internal organ in the human body?","Liver","Heart","Lung","Kidney","Science","medium"],
+["Which ancient writing system used wedge-shaped marks?","Cuneiform","Hieroglyphics","Latin","Sanskrit","History","hard"],
+["Who was the first woman to win a Nobel Prize?","Marie Curie","Rosalind Franklin","Ada Lovelace","Jane Addams","History","medium"],
+["Which empire built the Colosseum?","Roman Empire","Ottoman Empire","Mongol Empire","Persian Empire","History","easy"],
+["What is the name of the process by which a caterpillar becomes a butterfly?","Metamorphosis","Photosynthesis","Pollination","Fermentation","Nature","medium"],
+["Which ecosystem is characterized by permafrost?","Tundra","Savanna","Rainforest","Coral reef","Nature","hard"],
+["What is the largest hot desert in the world?","Sahara","Gobi","Arabian Desert","Kalahari","Geography","medium"],
+["Which country is shaped like a boot?","Italy","Portugal","Croatia","Greece","Geography","easy"],
+["What is the capital of Argentina?","Buenos Aires","Santiago","Lima","Montevideo","Geography","medium"],
+["Which language has the most native speakers worldwide?","Mandarin Chinese","English","Spanish","Hindi","Everyday Knowledge","hard"]
+];
+rows.forEach((row,i)=>{const [q,correct,w1,w2,w3,cat,difficulty]=row;const a=shuffle([correct,w1,w2,w3]);generalKnowledgeBank.push({q,a,c:a.indexOf(correct),h:"Category: "+cat+".",difficulty});});
+}
 buildGK();
-function startGK(){mode="gk";index=0;score=0;round=shuffle(generalKnowledgeBank).slice(0,10);show();}
+function startGK(){mode="gk";index=0;score=0;const level=$("gkDifficulty").value;const pool=level==="mixed"?generalKnowledgeBank:generalKnowledgeBank.filter(q=>q.difficulty===level);round=shuffle(pool).slice(0,10);show();}
 
 const numberSprintBank=[];
 function buildNumberSprintBank(){
