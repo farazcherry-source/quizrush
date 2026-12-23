@@ -16,7 +16,7 @@
 <section class="hero"><div><div class="eyebrow">Think fast. Play smart.</div><h1>Your brain's new<br><em>playground.</em></h1><p>Jump into quick quizzes, clever brain games and picture puzzles. Sharpen your mind one fun challenge at a time.</p><button class="cta" onclick="document.getElementById('games').scrollIntoView({behavior:'smooth'})">Explore games ↓</button></div><div class="orb"><div class="bubble">🧠</div><div class="float f1">⚡ Quick thinking</div><div class="float f2">🎯 Beat your best</div></div></section>
 <section class="stats"><div class="stat"><strong id="played">0</strong><span>Rounds played here</span></div><div class="stat"><strong id="best">0</strong><span>Best quiz score</span></div><div class="stat"><strong id="streak">0</strong><span>Day streak 🔥</span></div></section>
 <section id="games"><div class="section-head"><div><div class="tag">PICK YOUR CHALLENGE</div><h2>Choose your game</h2></div><p>Fresh fun starts with one tap.</p></div><div class="cards">
-<article class="game"><div class="emoji">🧩</div><h3>Quick Quiz</h3><p>Five fun questions. How many can you get right?</p><button onclick="startQuiz()">Play quiz →</button></article>
+<article class="game"><div class="emoji">🧩</div><h3>Quick Quiz</h3><p>10 random questions from a 500-question bank. Choose your level!</p><label for="difficulty" style="display:block;color:var(--muted);font-size:13px;margin:8px 0 5px">Difficulty</label><select id="difficulty" style="width:100%;padding:10px;border-radius:10px;background:var(--panel2);color:var(--ink);border:1px solid var(--line);margin-bottom:10px"><option value="easy">Easy</option><option value="medium" selected>Medium</option><option value="hard">Hard</option><option value="mixed">Mixed levels</option></select><button onclick="startQuiz()">Play quiz →</button></article>
 <article class="game"><div class="emoji">🔢</div><h3>Number Sprint</h3><p>Find the missing number in the pattern.</p><button onclick="startNumber()">Play now →</button></article>
 <article class="game"><div class="emoji">👀</div><h3>Picture Puzzle</h3><p>Use the clues and spot the odd one out.</p><button onclick="startPicture()">Solve puzzle →</button></article>
 </div></section>
@@ -26,7 +26,47 @@
 <footer><span>© <span id="year"></span> QuizRush. Made for curious minds.</span><span>Play kindly • Keep learning • Have fun</span></footer>
 </div>
 <script>
-const quiz=[{q:"Which planet is known as the Red Planet?",a:["Venus","Mars","Jupiter","Mercury"],c:1,h:"Think about the planet with a rusty-looking surface."},{q:"What is the only even prime number?",a:["0","2","4","6"],c:1,h:"A prime number has exactly two positive factors."},{q:"Which animal has three hearts?",a:["Dolphin","Octopus","Penguin","Tiger"],c:1,h:"This clever sea creature has eight arms."},{q:"How many sides does a hexagon have?",a:["Five","Six","Seven","Eight"],c:1,h:"The prefix 'hexa' is your clue."},{q:"Which gas do plants absorb from the air?",a:["Oxygen","Nitrogen","Carbon dioxide","Hydrogen"],c:2,h:"Plants use it during photosynthesis."}];
+const quizBank=[];
+function addBankQuestion(q,answer,hint,difficulty){
+ const offsets=[-3,-2,-1,1,2,3,4].map(n=>answer+n);
+ const choices=[answer,...offsets.slice(0,3)].sort(()=>Math.random()-.5);
+ quizBank.push({q,a:choices.map(String),c:choices.indexOf(answer),h:hint,difficulty});
+}
+for(let i=0;i<100;i++){
+ const level=i<34?"easy":i<67?"medium":"hard";
+ const base=level==="easy"?10:level==="medium"?100:500;
+ const span=level==="easy"?20:level==="medium"?150:900;
+ const x=base+(i*7)%span,y=base+(i*11+3)%span;
+ addBankQuestion("What is "+x+" + "+y+"?",x+y,"Add the two numbers.",level);
+}
+for(let i=0;i<100;i++){
+ const level=i<34?"easy":i<67?"medium":"hard";
+ const base=level==="easy"?2:level==="medium"?8:20;
+ const x=base+(i*3)%(level==="easy"?8:level==="medium"?22:80);
+ const y=base+(i*5+1)%(level==="easy"?8:level==="medium"?22:80);
+ addBankQuestion("What is "+(x+y)+" − "+y+"?",x,"Use subtraction to find the missing number.",level);
+}
+for(let i=0;i<100;i++){
+ const level=i<34?"easy":i<67?"medium":"hard";
+ const max=level==="easy"?10:level==="medium"?25:60;
+ const x=2+(i*7)%max,y=2+(i*11+1)%max;
+ addBankQuestion("What is "+x+" × "+y+"?",x*y,"Break multiplication into smaller steps.",level);
+}
+for(let i=0;i<100;i++){
+ const level=i<34?"easy":i<67?"medium":"hard";
+ const divisor=2+(i*3)%(level==="easy"?8:level==="medium"?15:30);
+ const quotient=2+(i*7)%(level==="easy"?10:level==="medium"?30:80);
+ addBankQuestion("What is "+(divisor*quotient)+" ÷ "+divisor+"?",quotient,"Think: which number multiplied by the divisor gives the dividend?",level);
+}
+for(let i=0;i<100;i++){
+ const level=i<34?"easy":i<67?"medium":"hard";
+ const step=level==="easy"?2+(i%5):level==="medium"?7+(i%13):17+(i%29);
+ const first=level==="easy"?1+(i%10):level==="medium"?10+(i%40):50+(i%150);
+ const answer=first+step*4;
+ addBankQuestion("Find the next number: "+[0,1,2,3].map(n=>first+step*n).join(", ")+", __",answer,"The same amount is added each time.",level);
+}
+function shuffle(items){const a=items.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+
 let mode="quiz",index=0,score=0,answered=false,round=[];
 const $=id=>document.getElementById(id);
 function localDateKey(d=new Date()){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");}
@@ -42,7 +82,7 @@ const dailyChallenges=[
 {q:"A clock shows 3:15. What is the smaller angle between its hands?",a:["0°","7.5°","15°","30°"],c:1,h:"The minute hand is at 90°, hour hand at 97.5°."}
 ];
 function startDaily(){const d=new Date();const day=Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/86400000);const item=dailyChallenges[((day%dailyChallenges.length)+dailyChallenges.length)%dailyChallenges.length];mode="daily";index=0;score=0;round=[item];show();}
-function startQuiz(){mode="quiz";index=0;score=0;round=quiz;show();}
+function startQuiz(){mode="quiz";index=0;score=0;const level=$("difficulty").value;const pool=level==="mixed"?quizBank:quizBank.filter(q=>q.difficulty===level);round=shuffle(pool).slice(0,10);show();}
 function startNumber(){mode="number";index=0;score=0;round=[{q:"What number comes next? 2, 6, 12, 20, 30, …",a:["36","40","42","44"],c:2,h:"The gaps increase by 2 each time: +4, +6, +8, +10…"},{q:"Find the missing number: 3, 9, 27, __, 243",a:["54","72","81","90"],c:2,h:"Each number is multiplied by 3."}];show();}
 function startPicture(){mode="picture";index=0;score=0;round=[{q:"🔴 🍎   🟡 🍌   🟢 🥦   🔵 🫐<br><br>Which item is the odd one out by category?",a:["🍎 Apple","🍌 Banana","🥦 Broccoli","🫐 Blueberry"],c:2,h:"Three are fruits. One is a vegetable."},{q:"🐟 🐟 🐟 🐠 🐟<br><br>Which symbol appears only once?",a:["🐟","🐠","Both","Neither"],c:1,h:"Look carefully at the fish shapes."}];show();}
 function show(){answered=false;$('playArea').classList.remove('hidden');$('gameType').textContent=mode==="quiz"?"QUICK QUIZ":mode==="number"?"NUMBER SPRINT":mode==="daily"?"DAILY CHALLENGE":"PICTURE PUZZLE";$('question').innerHTML=round[index].q;$('hint').textContent="Challenge "+(index+1)+" of "+round.length+" · Choose your answer";$('feedback').textContent="";$('next').classList.add('hidden');$('options').innerHTML="";round[index].a.forEach((a,i)=>{const b=document.createElement('button');b.className='option';b.textContent=a;b.onclick=()=>answer(i,b);$('options').appendChild(b)});$('playArea').scrollIntoView({behavior:'smooth',block:'center'});}
